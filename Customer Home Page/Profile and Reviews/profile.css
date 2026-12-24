@@ -1,0 +1,279 @@
+
+.profile-page {
+    background: #F5F7FB;
+    min-height: 100vh;
+    padding-bottom: 70px;
+}
+
+.profile-hero {
+    background: linear-gradient(135deg, #EAF3FF, #F5F7FB);
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.profile-hero h1 {
+    color: #26364B;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.profile-hero p {
+    color: #64748B;
+}
+
+.profile-container {
+    width: min(1100px, 92%);
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.profile-card,
+.profile-section {
+    background: #FFFFFF;
+    border: 1px solid #E7EDF5;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(38, 54, 75, 0.04);
+}
+
+.profile-card {
+    text-align: center;
+    animation: fadeUp 0.5s ease;
+}
+
+.profile-avatar {
+    width: 95px;
+    height: 95px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #EAF3FF;
+    color: #367FE5;
+    border: 4px solid #D6E8FF;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.profile-card h2 {
+    color: #26364B;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.profile-card > p {
+    color: #64748B;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.member-badge {
+    display: inline-block;
+    margin: 15px 0 20px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #EAF3FF;
+    color: #367FE5;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #E7EDF5;
+    padding-top: 20px;
+}
+
+.profile-stats h3 {
+    color: #5B9BF5;
+    font-size: 23px;
+}
+
+.profile-stats p {
+    color: #64748B;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.profile-content {
+    display: grid;
+    gap: 25px;
+}
+
+.profile-section {
+    animation: fadeUp 0.5s ease;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: #26364B;
+    font-size: 21px;
+}
+
+.section-heading span {
+    color: #64748B;
+    font-size: 13px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: #26364B;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #DCE5F1;
+    border-radius: 9px;
+    outline: none;
+    color: #26364B;
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #5B9BF5;
+    box-shadow: 0 0 0 3px rgba(91, 155, 245, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.save-profile-btn {
+    background: #5B9BF5;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.save-profile-btn:hover {
+    background: #367FE5;
+    transform: translateY(-2px);
+}
+
+.profile-message {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #15803D;
+}
+
+.review-card {
+    padding: 20px 0;
+    border-top: 1px solid #E7EDF5;
+}
+
+.review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.review-top h3 {
+    color: #26364B;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.review-top p {
+    color: #64748B;
+    font-size: 13px;
+}
+
+.review-stars {
+    color: #F59E0B;
+    letter-spacing: 2px;
+}
+
+.review-text {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 15px 0 10px;
+}
+
+.review-date {
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 800px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 550px) {
+    .profile-hero h1 {
+        font-size: 29px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .profile-section {
+        padding: 20px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .review-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

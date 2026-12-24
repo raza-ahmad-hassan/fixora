@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Fixora</title>
+
+    <link rel="stylesheet" href="../../shared/css/global.css">
+    <link rel="stylesheet" href="../../shared/css/navbar.css">
+    <link rel="stylesheet" href="../../shared/css/footer.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="profile-page">
+
+        <section class="profile-hero">
+            <h1>My Profile</h1>
+            <p>Manage your personal information and reviews.</p>
+        </section>
+
+        <section class="profile-container">
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">RA</div>
+
+                <h2 id="profileName">Raza Ahmad</h2>
+                <p id="profileEmail">raza@example.com</p>
+
+                <span class="member-badge">Fixora Customer</span>
+
+                <div class="profile-stats">
+                    <div>
+                        <h3 id="totalBookings">3</h3>
+                        <p>Bookings</p>
+                    </div>
+
+                    <div>
+                        <h3>2</h3>
+                        <p>Reviews</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="profile-content">
+
+                <section class="profile-section">
+                    <div class="section-heading">
+                        <h2>Personal Information</h2>
+                    </div>
+
+                    <form id="profileForm">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName"
+                                       value="Raza Ahmad" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email"
+                                       value="raza@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone"
+                                       placeholder="Enter phone number">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city"
+                                       placeholder="Enter your city">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Home Address</label>
+                            <textarea id="address" rows="3"
+                                      placeholder="Enter your address"></textarea>
+                        </div>
+
+                        <button type="submit" class="save-profile-btn">
+                            Save Changes
+                        </button>
+
+                        <p id="profileMessage" class="profile-message"></p>
+
+                    </form>
+                </section>
+
+                <section class="profile-section reviews-section">
+
+                    <div class="section-heading">
+                        <h2>My Reviews</h2>
+                        <span>My feedback</span>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-top">
+                            <div>
+                                <h3>Muhammad Ali</h3>
+                                <p>Plumbing Service</p>
+                            </div>
+                            <span class="review-stars">★★★★★</span>
+                        </div>
+
+                        <p class="review-text">
+                            Excellent service. The work was completed
+                            professionally and on time.
+                        </p>
+
+                        <span class="review-date">December 20, 2026</span>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-top">
+                            <div>
+                                <h3>Ahmed Hassan</h3>
+                                <p>Home Cleaning</p>
+                            </div>
+                            <span class="review-stars">★★★★☆</span>
+                        </div>
+
+                        <p class="review-text">
+                            Good experience. The service was helpful
+                            and the provider was friendly.
+                        </p>
+
+                        <span class="review-date">December 15, 2026</span>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../../shared/js/navigation.js"></script>
+    <script src="../../shared/js/components-loader.js"></script>
+    <script src="profile.js"></script>
+
+</body>
+</html>

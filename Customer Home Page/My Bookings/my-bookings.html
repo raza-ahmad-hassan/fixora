@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | Fixora</title>
+
+    <link rel="stylesheet" href="../../shared/css/global.css">
+    <link rel="stylesheet" href="../../shared/css/navbar.css">
+    <link rel="stylesheet" href="../../shared/css/footer.css">
+    <link rel="stylesheet" href="my-bookings.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="my-bookings-page">
+
+        <section class="bookings-hero">
+            <div class="container">
+                <span>MY ACCOUNT</span>
+                <h1>My Bookings</h1>
+                <p>Manage and track all your home service requests in one place.</p>
+            </div>
+        </section>
+
+        <section class="container bookings-content">
+
+            <div class="bookings-heading">
+                <div>
+                    <h2>Your Service Requests</h2>
+                    <p>Check the latest updates about your bookings.</p>
+                </div>
+
+                <a href="../services/services.html" class="new-booking-btn">
+                    + Book a Service
+                </a>
+            </div>
+
+            <div class="booking-tabs" id="bookingTabs">
+                <button class="booking-tab active" data-status="all">All Bookings</button>
+                <button class="booking-tab" data-status="Pending">Pending</button>
+                <button class="booking-tab" data-status="Confirmed">Confirmed</button>
+                <button class="booking-tab" data-status="Completed">Completed</button>
+                <button class="booking-tab" data-status="Cancelled">Cancelled</button>
+            </div>
+
+            <div class="booking-list" id="bookingList">
+
+                <article class="customer-booking-card" data-status="Confirmed">
+                    <div class="booking-service-icon">🔧</div>
+
+                    <div class="customer-booking-info">
+                        <div class="booking-card-heading">
+                            <h3>Plumbing Service</h3>
+                            <span class="booking-status confirmed">Confirmed</span>
+                        </div>
+
+                        <p>Provider: Muhammad Ali</p>
+                        <p>📅 25 December 2026</p>
+                        <p>🕒 Morning (9 AM - 12 PM)</p>
+                        <p class="booking-id">Booking ID: FX-1001</p>
+                    </div>
+
+                    <div class="booking-card-actions">
+                        <button class="view-booking-btn" data-id="FX-1001">
+                            View Details
+                        </button>
+                    </div>
+                </article>
+
+                <article class="customer-booking-card" data-status="Pending">
+                    <div class="booking-service-icon">⚡</div>
+
+                    <div class="customer-booking-info">
+                        <div class="booking-card-heading">
+                            <h3>Electrical Service</h3>
+                            <span class="booking-status pending">Pending</span>
+                        </div>
+
+                        <p>Provider: Awaiting Assignment</p>
+                        <p>📅 27 December 2026</p>
+                        <p>🕒 Afternoon (12 PM - 4 PM)</p>
+                        <p class="booking-id">Booking ID: FX-1002</p>
+                    </div>
+
+                    <div class="booking-card-actions">
+                        <button class="view-booking-btn" data-id="FX-1002">
+                            View Details
+                        </button>
+                        <button class="cancel-booking-btn" data-id="FX-1002">
+                            Cancel
+                        </button>
+                    </div>
+                </article>
+
+                <article class="customer-booking-card" data-status="Completed">
+                    <div class="booking-service-icon">🧹</div>
+
+                    <div class="customer-booking-info">
+                        <div class="booking-card-heading">
+                            <h3>Home Cleaning</h3>
+                            <span class="booking-status completed">Completed</span>
+                        </div>
+
+                        <p>Provider: Ahmed Hassan</p>
+                        <p>📅 20 December 2026</p>
+                        <p>🕒 Morning (9 AM - 12 PM)</p>
+                        <p class="booking-id">Booking ID: FX-1003</p>
+                    </div>
+
+                    <div class="booking-card-actions">
+                        <button class="view-booking-btn" data-id="FX-1003">
+                            View Details
+                        </button>
+                        <a href="../profile/profile.html" class="review-booking-btn">
+                            Write Review
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="empty-bookings" id="emptyBookings" hidden>
+                <div>📋</div>
+                <h3>No Bookings Found</h3>
+                <p>You don't have any bookings in this category.</p>
+                <a href="../services/services.html">Explore Services</a>
+            </div>
+
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../../shared/js/navigation.js"></script>
+    <script src="../../shared/js/components-loader.js"></script>
+    <script src="my-bookings.js"></script>
+
+</body>
+</html>
