@@ -230,6 +230,114 @@
     line-height: 1.6;
 }
 
+.breadcrumb a {
+    color: #5B9BF5;
+    font-weight: 600;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.provider-rate-note {
+    margin-top: 18px;
+    padding: 12px 14px;
+    background: #F5F7FB;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #64748B;
+}
+
+.provider-rate-note strong {
+    color: #26364B;
+}
+
+/* CONTACT MODAL */
+.provider-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.provider-modal[hidden] {
+    display: none;
+}
+
+.provider-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+    animation: providerFade 0.25s ease;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #F1F5F9;
+    color: #26364B;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 16px;
+}
+
+.provider-modal-box h3 {
+    color: #26364B;
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.modal-subtitle {
+    color: #64748B;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.contact-info-rows {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.contact-info-rows div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #F5F7FB;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.contact-info-rows span {
+    color: #64748B;
+}
+
+.contact-info-rows strong {
+    color: #26364B;
+    text-align: right;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-actions .btn {
+    flex: 1;
+}
+
 /* ANIMATION */
 @keyframes providerFade {
     from {

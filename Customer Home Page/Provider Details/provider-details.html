@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Provider Details | Fixora</title>
 
-    <link rel="stylesheet" href="../../shared/css/global.css">
-    <link rel="stylesheet" href="../../shared/css/navbar.css">
-    <link rel="stylesheet" href="../../shared/css/footer.css">
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/navbar.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
     <link rel="stylesheet" href="provider-details.css">
 </head>
 <body>
@@ -19,7 +18,11 @@
 
         <section class="provider-banner">
             <div class="container">
-                <p>Home / Services / Provider Details</p>
+                <p class="breadcrumb">
+                    <a href="../home/index.html">Home</a> /
+                    <a href="../Services%20and%20Search/services.html">Services</a> /
+                    <span>Provider Details</span>
+                </p>
                 <h1>Meet Your Home Service Professional</h1>
                 <p>Check provider details and choose the right professional for your home.</p>
             </div>
@@ -29,7 +32,7 @@
 
             <div class="provider-profile-card">
 
-                <div class="provider-avatar">👨‍🔧</div>
+                <div class="provider-avatar" id="providerAvatar">👨‍🔧</div>
 
                 <div class="provider-main-info">
                     <span class="verified-badge">✓ Verified Provider</span>
@@ -37,18 +40,18 @@
                     <p id="providerService">Professional Plumber</p>
 
                     <div class="provider-rating">
-                        <span>⭐ 4.9</span>
-                        <span> (120 Reviews)</span>
+                        <span id="providerRating">⭐ 4.9</span>
+                        <span id="providerReviewCount"> (120 Reviews)</span>
                     </div>
 
-                    <p class="provider-location">📍 Lahore, Pakistan</p>
+                    <p class="provider-location" id="providerLocation">📍 Lahore, Pakistan</p>
                 </div>
 
                 <div class="provider-actions">
-                    <button class="btn provider-book-btn" id="bookProvider">
+                    <button type="button" class="btn provider-book-btn" id="bookProvider">
                         Book Now
                     </button>
-                    <button class="contact-btn" id="contactProvider">
+                    <button type="button" class="contact-btn" id="contactProvider">
                         Contact Provider
                     </button>
                 </div>
@@ -59,7 +62,7 @@
 
                 <section class="provider-info-card">
                     <h3>About Provider</h3>
-                    <p>
+                    <p id="providerAbout">
                         Experienced home service professional dedicated to
                         providing reliable, quality and affordable services.
                         Customer satisfaction is our priority.
@@ -67,15 +70,15 @@
 
                     <div class="provider-stats">
                         <div>
-                            <strong>5+</strong>
+                            <strong id="providerExperience">5+</strong>
                             <span>Years Experience</span>
                         </div>
                         <div>
-                            <strong>120+</strong>
+                            <strong id="providerJobs">120+</strong>
                             <span>Completed Jobs</span>
                         </div>
                         <div>
-                            <strong>4.9</strong>
+                            <strong id="providerRatingStat">4.9</strong>
                             <span>Customer Rating</span>
                         </div>
                     </div>
@@ -83,40 +86,20 @@
 
                 <section class="provider-info-card">
                     <h3>Services Offered</h3>
-                    <div class="provider-service-list">
+                    <div class="provider-service-list" id="providerServiceList">
                         <span>✓ Pipe Repair</span>
                         <span>✓ Water Tap Repair</span>
                         <span>✓ Bathroom Plumbing</span>
                         <span>✓ Water Leakage Fix</span>
                     </div>
+                    <p class="provider-rate-note" id="providerRateNote">
+                        Starting from <strong>Rs. 1,200</strong> + Rs. 300 visit fee
+                    </p>
                 </section>
 
                 <section class="provider-info-card reviews-card">
                     <h3>Customer Reviews</h3>
-
-                    <div class="review-item">
-                        <div class="review-top">
-                            <strong>Ahmed Khan</strong>
-                            <span>⭐⭐⭐⭐⭐</span>
-                        </div>
-                        <p>Very professional service. Work was completed on time.</p>
-                    </div>
-
-                    <div class="review-item">
-                        <div class="review-top">
-                            <strong>Usman Ali</strong>
-                            <span>⭐⭐⭐⭐⭐</span>
-                        </div>
-                        <p>Good experience. Highly recommended!</p>
-                    </div>
-
-                    <div class="review-item">
-                        <div class="review-top">
-                            <strong>Hassan Raza</strong>
-                            <span>⭐⭐⭐⭐</span>
-                        </div>
-                        <p>Friendly and helpful service provider.</p>
-                    </div>
+                    <div id="providerReviewsList"></div>
                 </section>
 
             </div>
@@ -124,10 +107,29 @@
         </section>
     </main>
 
+    <!-- Contact Modal -->
+    <div class="provider-modal" id="contactModal" hidden>
+        <div class="provider-modal-box">
+            <button type="button" class="modal-close-btn" id="closeContactModal" aria-label="Close">✕</button>
+            <h3 id="modalProviderName">Contact Provider</h3>
+            <p class="modal-subtitle" id="modalProviderTitle">Verified Fixora Professional</p>
+            <div class="contact-info-rows">
+                <div><span>📞 Phone</span><strong id="modalProviderPhone">0300-4521890</strong></div>
+                <div><span>🕒 Availability</span><strong id="modalProviderHours">Mon - Sun, 9:00 AM - 8:00 PM</strong></div>
+                <div><span>📍 Service Area</span><strong id="modalProviderArea">Lahore, Pakistan</strong></div>
+            </div>
+            <div class="modal-actions">
+                <a href="#" class="btn" id="modalCallLink">Call Now</a>
+                <button type="button" class="btn btn-outline" id="modalBookNowBtn">Book Service</button>
+            </div>
+        </div>
+    </div>
+
     <div id="footer-container"></div>
 
-    <script src="../../shared/js/navigation.js"></script>
-    <script src="../../shared/js/components-loader.js"></script>
+    <script src="../../Shared/js/services-data.js"></script>
+    <script src="../../Shared/js/navigation.js"></script>
+    <script src="../../Shared/js/components-loader.js"></script>
     <script src="provider-details.js"></script>
 
 </body>

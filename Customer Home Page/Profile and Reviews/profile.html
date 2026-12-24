@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile | Fixora</title>
 
-    <link rel="stylesheet" href="../../shared/css/global.css">
-    <link rel="stylesheet" href="../../shared/css/navbar.css">
-    <link rel="stylesheet" href="../../shared/css/footer.css">
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/navbar.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
     <link rel="stylesheet" href="profile.css">
 </head>
 <body>
@@ -26,7 +25,7 @@
 
             <div class="profile-card">
 
-                <div class="profile-avatar">RA</div>
+                <div class="profile-avatar" id="profileAvatar">RA</div>
 
                 <h2 id="profileName">Raza Ahmad</h2>
                 <p id="profileEmail">raza@example.com</p>
@@ -35,15 +34,23 @@
 
                 <div class="profile-stats">
                     <div>
-                        <h3 id="totalBookings">3</h3>
+                        <h3 id="totalBookings">0</h3>
                         <p>Bookings</p>
                     </div>
 
                     <div>
-                        <h3>2</h3>
+                        <h3 id="totalReviews">0</h3>
                         <p>Reviews</p>
                     </div>
                 </div>
+
+                <a href="../My%20Bookings/my-bookings.html" class="profile-side-link">
+                    View My Bookings →
+                </a>
+
+                <button type="button" class="profile-logout-btn" id="profileLogoutBtn" hidden>
+                    Logout
+                </button>
 
             </div>
 
@@ -74,7 +81,7 @@
                             <div class="form-group">
                                 <label for="phone">Phone Number</label>
                                 <input type="tel" id="phone"
-                                       placeholder="Enter phone number">
+                                       placeholder="03XX-XXXXXXX">
                             </div>
 
                             <div class="form-group">
@@ -99,47 +106,57 @@
                     </form>
                 </section>
 
-                <section class="profile-section reviews-section">
+                <section class="profile-section write-review-section" id="writeReview">
+                    <div class="section-heading">
+                        <h2>Write a Review</h2>
+                        <span>Share your experience</span>
+                    </div>
 
+                    <form id="reviewForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reviewService">Service</label>
+                                <select id="reviewService" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reviewProvider">Provider Name</label>
+                                <input type="text" id="reviewProvider" placeholder="Provider name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Your Rating</label>
+                            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rating">
+                                <button type="button" class="star-btn active" data-value="1" aria-label="1 star">★</button>
+                                <button type="button" class="star-btn active" data-value="2" aria-label="2 stars">★</button>
+                                <button type="button" class="star-btn active" data-value="3" aria-label="3 stars">★</button>
+                                <button type="button" class="star-btn active" data-value="4" aria-label="4 stars">★</button>
+                                <button type="button" class="star-btn active" data-value="5" aria-label="5 stars">★</button>
+                                <span class="star-label" id="starLabel">5 / 5</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reviewText">Your Feedback</label>
+                            <textarea id="reviewText" rows="3" placeholder="How was your experience with the service?" required></textarea>
+                        </div>
+
+                        <button type="submit" class="save-profile-btn">
+                            Submit Review
+                        </button>
+
+                        <p id="reviewMessage" class="profile-message"></p>
+                    </form>
+                </section>
+
+                <section class="profile-section reviews-section">
                     <div class="section-heading">
                         <h2>My Reviews</h2>
                         <span>My feedback</span>
                     </div>
 
-                    <div class="review-card">
-                        <div class="review-top">
-                            <div>
-                                <h3>Muhammad Ali</h3>
-                                <p>Plumbing Service</p>
-                            </div>
-                            <span class="review-stars">★★★★★</span>
-                        </div>
-
-                        <p class="review-text">
-                            Excellent service. The work was completed
-                            professionally and on time.
-                        </p>
-
-                        <span class="review-date">December 20, 2026</span>
-                    </div>
-
-                    <div class="review-card">
-                        <div class="review-top">
-                            <div>
-                                <h3>Ahmed Hassan</h3>
-                                <p>Home Cleaning</p>
-                            </div>
-                            <span class="review-stars">★★★★☆</span>
-                        </div>
-
-                        <p class="review-text">
-                            Good experience. The service was helpful
-                            and the provider was friendly.
-                        </p>
-
-                        <span class="review-date">December 15, 2026</span>
-                    </div>
-
+                    <div id="reviewsList"></div>
                 </section>
 
             </div>
@@ -150,8 +167,9 @@
 
     <div id="footer-container"></div>
 
-    <script src="../../shared/js/navigation.js"></script>
-    <script src="../../shared/js/components-loader.js"></script>
+    <script src="../../Shared/js/services-data.js"></script>
+    <script src="../../Shared/js/navigation.js"></script>
+    <script src="../../Shared/js/components-loader.js"></script>
     <script src="profile.js"></script>
 
 </body>

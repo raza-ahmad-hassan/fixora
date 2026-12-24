@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Service | Fixora</title>
+
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/navbar.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
+    <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="booking-page">
+
+        <section class="booking-hero">
+            <div class="container">
+                <p class="breadcrumb">
+                    <a href="../home/index.html">Home</a> /
+                    <a href="../Services%20and%20Search/services.html">Services</a> /
+                    <span>Book a Service</span>
+                </p>
+                <h1>Schedule Your Home Service</h1>
+                <p>Choose your preferred date, time slot and enter your address to confirm your booking.</p>
+            </div>
+        </section>
+
+        <section class="container booking-content">
+
+            <div class="booking-layout" id="bookingLayout">
+
+                <!-- Booking Form -->
+                <div class="booking-form-card">
+                    <h2>Service &amp; Contact Details</h2>
+                    <p class="form-subtitle">Fill in the details below and we will assign a verified Fixora expert.</p>
+
+                    <form id="bookingForm" novalidate>
+
+                        <div class="form-section-title">1. Service Selection</div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="serviceSelect">Select Service *</label>
+                                <select id="serviceSelect" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="assignedProvider">Assigned Provider</label>
+                                <input type="text" id="assignedProvider" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bookingDate">Preferred Date *</label>
+                                <input type="date" id="bookingDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="timeSlot">Preferred Time Slot *</label>
+                                <select id="timeSlot" required>
+                                    <option value="">Select time slot</option>
+                                    <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                                    <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+                                    <option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">2. Your Information</div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName">Full Name *</label>
+                                <input type="text" id="customerName" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customerPhone">Phone Number *</label>
+                                <input type="tel" id="customerPhone" placeholder="03XX-XXXXXXX" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerEmail">Email Address *</label>
+                                <input type="email" id="customerEmail" placeholder="Enter your email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customerCity">City *</label>
+                                <input type="text" id="customerCity" placeholder="e.g. Lahore" value="Lahore" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerAddress">Home Address *</label>
+                            <textarea id="customerAddress" rows="2" placeholder="House / Street / Sector / Area" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serviceNotes">Problem Details (Optional)</label>
+                            <textarea id="serviceNotes" rows="3" placeholder="Briefly describe the issue or any special instructions..."></textarea>
+                        </div>
+
+                        <div class="form-section-title">3. Payment Method</div>
+
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="Cash on Service" checked>
+                                <span>
+                                    <strong>Cash on Service</strong>
+                                    <small>Pay after job completion</small>
+                                </span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="Bank Transfer">
+                                <span>
+                                    <strong>Bank Transfer</strong>
+                                    <small>Online / Raast transfer</small>
+                                </span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="Card on Arrival">
+                                <span>
+                                    <strong>Card on Arrival</strong>
+                                    <small>Debit or credit card</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <p id="bookingMessage" class="booking-message" role="alert"></p>
+
+                        <button type="submit" class="btn booking-submit-btn">
+                            Confirm Booking
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- Live Summary Card -->
+                <aside class="booking-summary-card">
+                    <h3>Booking Summary</h3>
+
+                    <div class="summary-service">
+                        <div class="summary-icon" id="summaryIcon">🔧</div>
+                        <div>
+                            <h4 id="summaryServiceName">Plumbing</h4>
+                            <p id="summaryProviderName">Provider: Muhammad Ali</p>
+                            <span class="summary-rating" id="summaryRating">★ 4.9 Verified</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Date</span>
+                            <strong id="summaryDate">Not selected</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Time Slot</span>
+                            <strong id="summaryTime">Not selected</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>City</span>
+                            <strong id="summaryCity">Lahore</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Payment</span>
+                            <strong id="summaryPayment">Cash on Service</strong>
+                        </div>
+                    </div>
+
+                    <div class="summary-pricing">
+                        <div class="summary-row">
+                            <span>Estimated Service Fee</span>
+                            <strong id="summaryBaseFee">Rs. 1,200</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Visit &amp; Inspection</span>
+                            <strong id="summaryVisitFee">Rs. 300</strong>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Estimated Total</span>
+                            <strong id="summaryTotal">Rs. 1,500</strong>
+                        </div>
+                    </div>
+
+                    <ul class="summary-trust">
+                        <li>✓ Verified &amp; background-checked experts</li>
+                        <li>✓ Free cancellation before confirmation</li>
+                        <li>✓ Transparent estimated pricing</li>
+                    </ul>
+                </aside>
+
+            </div>
+
+            <!-- Booking Confirmation View -->
+            <div class="booking-confirmation card" id="bookingConfirmation" hidden>
+                <div class="confirm-icon">✓</div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your service request has been submitted successfully. Track updates anytime in My Bookings.</p>
+
+                <div class="confirm-id-box">
+                    <span>Booking Reference ID</span>
+                    <strong id="confirmBookingId">FX-1004</strong>
+                </div>
+
+                <div class="confirm-summary" id="confirmDetails"></div>
+
+                <div class="confirm-actions">
+                    <a href="../My%20Bookings/my-bookings.html" class="btn">View My Bookings</a>
+                    <button type="button" class="btn btn-outline" id="bookAnotherBtn">Book Another Service</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../../Shared/js/services-data.js"></script>
+    <script src="../../Shared/js/navigation.js"></script>
+    <script src="../../Shared/js/components-loader.js"></script>
+    <script src="booking.js"></script>
+
+</body>
+</html>

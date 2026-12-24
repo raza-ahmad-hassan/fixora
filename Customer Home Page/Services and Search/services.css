@@ -181,9 +181,27 @@
 }
 
 .no-services {
-    padding: 35px;
+    padding: 40px 20px;
     text-align: center;
     color: #64748B;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF5;
+    border-radius: 16px;
+    margin-top: 15px;
+}
+
+.clear-filter-btn {
+    margin-top: 16px;
+}
+
+.results-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5B9BF5;
+    background: #EAF3FF;
+    padding: 7px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
 }
 
 /* ANIMATION */
@@ -224,6 +242,12 @@
 
     .services-content {
         padding-top: 45px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
     }
 
     .section-heading h2 {

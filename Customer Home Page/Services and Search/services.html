@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Explore Services | Fixora</title>
 
-    <link rel="stylesheet" href="../../shared/css/global.css">
-    <link rel="stylesheet" href="../../shared/css/navbar.css">
-    <link rel="stylesheet" href="../../shared/css/footer.css">
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/navbar.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
     <link rel="stylesheet" href="services.css">
 </head>
 <body>
@@ -38,6 +38,7 @@
                     <h2>Explore Our Services</h2>
                     <p>Choose a service to find the right professional.</p>
                 </div>
+                <span class="results-count" id="resultsCount">8 services available</span>
             </div>
 
             <div class="service-filters" id="serviceFilters">
@@ -107,17 +108,20 @@
 
             </div>
 
-            <p id="noServices" class="no-services" hidden>
-                No services found. Try another search.
-            </p>
+            <div class="no-services" id="noServices" hidden>
+                <p>No services found. Try another search or clear your filters.</p>
+                <button type="button" class="btn btn-outline clear-filter-btn" id="clearFiltersBtn">
+                    Show All Services
+                </button>
+            </div>
 
         </section>
     </main>
 
     <div id="footer-container"></div>
 
-    <script src="../../shared/js/navigation.js"></script>
-    <script src="../../shared/js/components-loader.js"></script>
+    <script src="../../Shared/js/navigation.js"></script>
+    <script src="../../Shared/js/components-loader.js"></script>
     <script src="services.js"></script>
 
 </body>

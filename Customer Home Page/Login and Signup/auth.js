@@ -1,127 +1,200 @@
+// AUTH PAGES (Login & Signup)
+// NOTE: Uses client-side localStorage for demo mode until a backend API (/api/auth/*) is running.
 
-// LOGIN FORM
-const loginForm = document.getElementById("loginForm");
+document.addEventListener("DOMContentLoaded", () => {
+    const USERS_KEY = "fixoraAccounts";
 
-if (loginForm) {
-    loginForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
-
-        const email = document.getElementById("email").value.trim();
-        const password = document.getElementById("password").value;
-        const message = document.getElementById("loginMessage");
-
-        message.textContent = "Please wait...";
-        message.style.color = "#64748B";
-
+    function getAccounts() {
         try {
-            const response = await fetch("/api/auth/login", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ email, password })
-            });
+            const raw = localStorage.getItem(USERS_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) return parsed;
+            }
+        } catch (error) {
+            console.error("Failed to read accounts:", error);
+        }
+        return [];
+    }
 
-            const data = await response.json();
+    function saveAccounts(accounts) {
+        localStorage.setItem(USERS_KEY, JSON.stringify(accounts));
+    }
 
-            if (!response.ok) {
-                throw new Error(data.message || "Login failed.");
+    function setMessage(el, text, type) {
+        if (!el) return;
+        el.textContent = text;
+        el.className = `auth-message ${type}`;
+    }
+
+    function storeSession(user, remember) {
+        const publicUser = {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            phone: user.phone || ""
+        };
+        const token = `fixora-demo-${Date.now()}`;
+
+        localStorage.removeItem("fixoraUser");
+        localStorage.removeItem("fixoraToken");
+        sessionStorage.removeItem("fixoraUser");
+        sessionStorage.removeItem("fixoraToken");
+
+        const storage = remember ? localStorage : sessionStorage;
+        storage.setItem("fixoraUser", JSON.stringify(publicUser));
+        storage.setItem("fixoraToken", token);
+
+        // Keep profile synced with latest user info if no profile exists yet
+        if (!localStorage.getItem("fixoraProfile")) {
+            localStorage.setItem("fixoraProfile", JSON.stringify({
+                name: publicUser.name,
+                email: publicUser.email,
+                phone: publicUser.phone,
+                city: "",
+                address: ""
+            }));
+        }
+    }
+
+    // Password show/hide toggles
+    document.querySelectorAll(".toggle-password").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const target = document.getElementById(btn.dataset.target);
+            if (!target) return;
+            const isHidden = target.type === "password";
+            target.type = isHidden ? "text" : "password";
+            btn.textContent = isHidden ? "🙈" : "👁";
+            btn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        });
+    });
+
+    // LOGIN FORM
+    const loginForm = document.getElementById("loginForm");
+    if (loginForm) {
+        loginForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+            const remember = document.getElementById("remember").checked;
+            const message = document.getElementById("loginMessage");
+
+            if (!email || !password) {
+                setMessage(message, "Please enter your email and password.", "error");
+                return;
             }
 
-            if (data.token) {
-                localStorage.setItem("fixoraToken", data.token);
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                setMessage(message, "Please enter a valid email address.", "error");
+                return;
             }
 
-            if (data.user) {
-                localStorage.setItem("fixoraUser", JSON.stringify(data.user));
+            setMessage(message, "Checking credentials...", "info");
+
+            const accounts = getAccounts();
+            const user = accounts.find(acc => acc.email.toLowerCase() === email);
+
+            if (!user) {
+                setMessage(message, "No account found with this email. Please sign up first.", "error");
+                return;
             }
 
-            message.textContent = "Login successful!";
-            message.style.color = "#22C55E";
+            if (user.password !== password) {
+                setMessage(message, "Incorrect password. Please try again.", "error");
+                return;
+            }
+
+            storeSession(user, remember);
+            setMessage(message, `Welcome back, ${user.name}! Redirecting...`, "success");
+
+            setTimeout(() => {
+                window.location.href = "../home/index.html";
+            }, 900);
+        });
+    }
+
+    // SIGNUP FORM
+    const signupForm = document.getElementById("signupForm");
+    if (signupForm) {
+        signupForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const name = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+            const phone = document.getElementById("phone").value.trim();
+            const password = document.getElementById("signupPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const terms = document.getElementById("terms").checked;
+            const message = document.getElementById("signupMessage");
+
+            if (!name || !email || !phone || !password || !confirmPassword) {
+                setMessage(message, "Please fill in all fields.", "error");
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                setMessage(message, "Please enter a valid email address.", "error");
+                return;
+            }
+
+            if (phone.replace(/\D/g, "").length < 10) {
+                setMessage(message, "Please enter a valid phone number (at least 10 digits).", "error");
+                return;
+            }
+
+            if (password.length < 8) {
+                setMessage(message, "Password must be at least 8 characters long.", "error");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                setMessage(message, "Passwords do not match.", "error");
+                return;
+            }
+
+            if (!terms) {
+                setMessage(message, "Please accept the Terms and Conditions.", "error");
+                return;
+            }
+
+            const accounts = getAccounts();
+            if (accounts.some(acc => acc.email.toLowerCase() === email)) {
+                setMessage(message, "An account with this email already exists. Please login.", "error");
+                return;
+            }
+
+            const newUser = {
+                id: `USR-${Date.now()}`,
+                name,
+                email,
+                phone,
+                password
+            };
+
+            accounts.push(newUser);
+            saveAccounts(accounts);
+            storeSession(newUser, true);
+
+            setMessage(message, "Account created successfully! Redirecting...", "success");
 
             setTimeout(() => {
                 window.location.href = "../home/index.html";
             }, 1000);
+        });
+    }
 
-        } catch (error) {
-            message.textContent = error.message || "Unable to login.";
-            message.style.color = "#EF4444";
-        }
-    });
-}
-
-
-// SIGNUP FORM
-const signupForm = document.getElementById("signupForm");
-
-if (signupForm) {
-    signupForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
-
-        const name = document.getElementById("fullName").value.trim();
-        const email = document.getElementById("signupEmail").value.trim();
-        const phone = document.getElementById("phone").value.trim();
-        const password = document.getElementById("signupPassword").value;
-        const confirmPassword = document.getElementById("confirmPassword").value;
-        const terms = document.getElementById("terms").checked;
-        const message = document.getElementById("signupMessage");
-
-        if (password !== confirmPassword) {
-            message.textContent = "Passwords do not match.";
-            message.style.color = "#EF4444";
-            return;
-        }
-
-        if (!terms) {
-            message.textContent = "Please accept the Terms and Conditions.";
-            message.style.color = "#EF4444";
-            return;
-        }
-
-        message.textContent = "Creating your account...";
-        message.style.color = "#64748B";
-
-        try {
-            const response = await fetch("/api/auth/signup", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    name,
-                    email,
-                    phone,
-                    password
-                })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Signup failed.");
-            }
-
-            message.textContent = "Account created successfully!";
-            message.style.color = "#22C55E";
-
-            setTimeout(() => {
-                window.location.href = "login.html";
-            }, 1200);
-
-        } catch (error) {
-            message.textContent = error.message || "Unable to create account.";
-            message.style.color = "#EF4444";
-        }
-    });
-}
-
-
-// FORGOT PASSWORD
-const forgotPassword = document.getElementById("forgotPassword");
-
-if (forgotPassword) {
-    forgotPassword.addEventListener("click", function (event) {
-        event.preventDefault();
-        alert("Please contact Fixora support to reset your password.");
-    });
-}
+    // FORGOT PASSWORD
+    const forgotPassword = document.getElementById("forgotPassword");
+    if (forgotPassword) {
+        forgotPassword.addEventListener("click", event => {
+            event.preventDefault();
+            const message = document.getElementById("loginMessage");
+            setMessage(
+                message,
+                "Please contact Fixora support (support@fixora.pk) to reset your password.",
+                "info"
+            );
+        });
+    }
+});

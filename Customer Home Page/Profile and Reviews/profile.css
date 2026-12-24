@@ -100,6 +100,43 @@
     margin-top: 5px;
 }
 
+.profile-side-link {
+    display: block;
+    margin-top: 20px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: #F5F8FF;
+    color: #367FE5;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.profile-side-link:hover {
+    background: #EAF3FF;
+}
+
+.profile-logout-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid #FECACA;
+    color: #DC2626;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.profile-logout-btn:hover {
+    background: #FEE2E2;
+}
+
+.profile-logout-btn[hidden] {
+    display: none;
+}
+
 .profile-content {
     display: grid;
     gap: 25px;
@@ -146,6 +183,7 @@
 }
 
 .form-group input,
+.form-group select,
 .form-group textarea {
     width: 100%;
     padding: 12px 14px;
@@ -160,9 +198,36 @@
 }
 
 .form-group input:focus,
+.form-group select:focus,
 .form-group textarea:focus {
     border-color: #5B9BF5;
     box-shadow: 0 0 0 3px rgba(91, 155, 245, 0.12);
+}
+
+.star-picker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.star-btn {
+    background: transparent;
+    color: #CBD5E1;
+    font-size: 28px;
+    line-height: 1;
+    padding: 2px;
+    transition: 0.2s;
+}
+
+.star-btn.active {
+    color: #F59E0B;
+}
+
+.star-label {
+    margin-left: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748B;
 }
 
 .form-group textarea {

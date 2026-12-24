@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     const searchForm = document.getElementById("heroSearch");
     const searchInput = document.getElementById("serviceSearch");
@@ -16,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             window.location.href =
-                `../services/services.html?q=${encodeURIComponent(query)}`;
+                `../Services%20and%20Search/services.html?q=${encodeURIComponent(query)}`;
         });
     }
 });
