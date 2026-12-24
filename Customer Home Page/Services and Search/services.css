@@ -1,0 +1,232 @@
+
+/* SERVICES HERO */
+.services-hero {
+    padding: 85px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #EAF3FF, #F5F7FB);
+}
+
+.services-tag {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #FFFFFF;
+    color: #5B9BF5;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.services-hero h1 {
+    max-width: 750px;
+    margin: 20px auto 12px;
+    color: #26364B;
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.2;
+}
+
+.services-hero p {
+    color: #64748B;
+    font-size: 16px;
+}
+
+/* SEARCH */
+.service-search {
+    max-width: 650px;
+    margin: 30px auto 0;
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(38, 54, 75, 0.08);
+}
+
+.service-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: none;
+    outline: none;
+    color: #26364B;
+    font-size: 14px;
+}
+
+.service-search button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #5B9BF5;
+    color: #FFFFFF;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.service-search button:hover {
+    background: #4386E5;
+}
+
+/* CONTENT */
+.services-content {
+    padding-top: 65px;
+    padding-bottom: 80px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: #26364B;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #64748B;
+    font-size: 14px;
+}
+
+/* FILTERS */
+.service-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 1px solid #DCE4EF;
+    border-radius: 30px;
+    background: #FFFFFF;
+    color: #64748B;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #5B9BF5;
+    border-color: #5B9BF5;
+    color: #FFFFFF;
+}
+
+/* SERVICE CARDS */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.service-card {
+    padding: 27px 22px;
+    background: #FFFFFF;
+    border: 1px solid #E8EDF5;
+    border-radius: 17px;
+    transition: 0.3s ease;
+    animation: serviceFade 0.5s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: #BBD7FF;
+    box-shadow: 0 12px 30px rgba(38, 54, 75, 0.08);
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: #EAF3FF;
+    border-radius: 16px;
+    font-size: 28px;
+}
+
+.service-card h3 {
+    color: #26364B;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    min-height: 60px;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.service-select {
+    margin-top: 15px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #5B9BF5;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.service-select:hover {
+    color: #26364B;
+}
+
+.no-services {
+    padding: 35px;
+    text-align: center;
+    color: #64748B;
+}
+
+/* ANIMATION */
+@keyframes serviceFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .services-hero {
+        padding: 60px 15px;
+    }
+
+    .service-search {
+        flex-direction: column;
+    }
+
+    .service-search button {
+        width: 100%;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-content {
+        padding-top: 45px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Services | Fixora</title>
+
+    <link rel="stylesheet" href="../../shared/css/global.css">
+    <link rel="stylesheet" href="../../shared/css/navbar.css">
+    <link rel="stylesheet" href="../../shared/css/footer.css">
+    <link rel="stylesheet" href="services.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="services-page">
+
+        <section class="services-hero">
+            <div class="container">
+                <span class="services-tag">FIXORA HOME SERVICES</span>
+                <h1>Find the Right Help for Your Home</h1>
+                <p>Discover trusted professionals for all your home service needs.</p>
+
+                <form id="serviceSearchForm" class="service-search">
+                    <input type="search" id="serviceSearch"
+                        placeholder="Search plumbing, electrical, cleaning..." />
+                    <button type="submit">Search Services</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="container services-content">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Explore Our Services</h2>
+                    <p>Choose a service to find the right professional.</p>
+                </div>
+            </div>
+
+            <div class="service-filters" id="serviceFilters">
+                <button class="filter-btn active" data-filter="all">All Services</button>
+                <button class="filter-btn" data-filter="repair">Repair</button>
+                <button class="filter-btn" data-filter="cleaning">Cleaning</button>
+                <button class="filter-btn" data-filter="installation">Installation</button>
+            </div>
+
+            <div class="services-grid" id="servicesGrid">
+
+                <article class="service-card" data-category="repair" data-name="plumbing">
+                    <div class="service-icon">🔧</div>
+                    <h3>Plumbing</h3>
+                    <p>Fix leaking pipes, taps and water problems.</p>
+                    <button class="service-select" data-service="Plumbing">Find Providers →</button>
+                </article>
+
+                <article class="service-card" data-category="repair" data-name="electrical">
+                    <div class="service-icon">⚡</div>
+                    <h3>Electrical</h3>
+                    <p>Get help with wiring, switches and electrical repairs.</p>
+                    <button class="service-select" data-service="Electrical">Find Providers →</button>
+                </article>
+
+                <article class="service-card" data-category="repair" data-name="ac repair">
+                    <div class="service-icon">❄️</div>
+                    <h3>AC Repair</h3>
+                    <p>Repair and maintain your air conditioning system.</p>
+                    <button class="service-select" data-service="AC Repair">Find Providers →</button>
+                </article>
+
+                <article class="service-card" data-category="cleaning" data-name="home cleaning">
+                    <div class="service-icon">🧹</div>
+                    <h3>Home Cleaning</h3>
+                    <p>Keep your home fresh, clean and organized.</p>
+                    <button class="service-select" data-service="Home Cleaning">Find Providers →</button>
+                </article>
+
+                <article class="service-card" data-category="repair" data-name="carpentry">
+                    <div class="service-icon">🪚</div>
+                    <h3>Carpentry</h3>
+                    <p>Furniture repair, doors and woodwork services.</p>
+                    <button class="service-select" data-service="Carpentry">Find Providers →</button>
+                </article>
+
+                <article class="service-card" data-category="installation" data-name="painting">
+                    <div class="service-icon">🎨</div>
+                    <h3>Painting</h3>
+                    <p>Give your home a fresh and beautiful look.</p>
+                    <button class="service-select" data-service="Painting">Find Providers →</button>
+                </article>
+
+                <article class="service-card" data-category="installation" data-name="appliance installation">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Appliance Installation</h3>
+                    <p>Professional installation for home appliances.</p>
+                    <button class="service-select" data-service="Appliance Installation">Find Providers →</button>
+                </article>
+
+                <article class="service-card" data-category="cleaning" data-name="deep cleaning">
+                    <div class="service-icon">✨</div>
+                    <h3>Deep Cleaning</h3>
+                    <p>Detailed cleaning for every corner of your home.</p>
+                    <button class="service-select" data-service="Deep Cleaning">Find Providers →</button>
+                </article>
+
+            </div>
+
+            <p id="noServices" class="no-services" hidden>
+                No services found. Try another search.
+            </p>
+
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../../shared/js/navigation.js"></script>
+    <script src="../../shared/js/components-loader.js"></script>
+    <script src="services.js"></script>
+
+</body>
+</html>
