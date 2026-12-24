@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Fixora</title>
+
+    <link rel="stylesheet" href="../../shared/css/global.css">
+    <link rel="stylesheet" href="../../shared/css/navbar.css">
+    <link rel="stylesheet" href="../../shared/css/footer.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="auth-page">
+        <section class="auth-card">
+            <div class="auth-heading">
+                <div class="auth-icon">🏠</div>
+                <h1>Welcome Back!</h1>
+                <p>Login to continue with Fixora.</p>
+            </div>
+
+            <form id="loginForm">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+
+                <div class="auth-options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+                    <a href="#" id="forgotPassword">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn auth-submit">Login</button>
+                <p id="loginMessage" class="auth-message"></p>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="signup.html">Create Account</a>
+            </p>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../../shared/js/navigation.js"></script>
+    <script src="../../shared/js/components-loader.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
