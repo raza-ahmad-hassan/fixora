@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Signup | Fixora</title>
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="../Login%20and%20Signup/login.html" class="logo">Fix<span>ora.</span></a>
+            <nav class="nav-links">
+                <span class="provider-pill">Service Provider Portal</span>
+                <a href="../Login%20and%20Signup/login.html">Provider Login</a>
+                <a href="../Login%20and%20Signup/signup.html" class="active">Become a Provider</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="../Login%20and%20Signup/login.html" class="login-link">Login</a>
+                <a href="../Login%20and%20Signup/signup.html" class="btn btn-sm">Join as Provider</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <section class="auth-card signup-card">
+            <div class="auth-heading">
+                <div class="auth-icon">🏠</div>
+                <h1>Become a Fixora Provider</h1>
+                <p>Register your service profile and start receiving customer bookings.</p>
+            </div>
+
+            <form id="signupForm" novalidate>
+                <div class="auth-grid">
+                    <div class="auth-field">
+                        <label class="field-label" for="full_name">Full Name</label>
+                        <input type="text" id="full_name" name="full_name" placeholder="e.g. Muhammad Ali" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="field-label" for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="field-label" for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="0300-1234567" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="field-label" for="service_category">Service Category</label>
+                        <select id="service_category" name="service_category" required>
+                            <option value="">Select Category</option>
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Electrical Work">Electrical Work</option>
+                            <option value="AC Repair">AC Repair</option>
+                            <option value="Painting">Painting</option>
+                            <option value="Cleaning">Cleaning</option>
+                            <option value="Carpentry">Carpentry</option>
+                        </select>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="field-label" for="city">City</label>
+                        <input type="text" id="city" name="city" placeholder="e.g. Lahore" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="field-label" for="address">Complete Address</label>
+                        <input type="text" id="address" name="address" placeholder="Street, Sector / Block, Area" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="field-label" for="password">Password</label>
+                        <div class="password-field">
+                            <input type="password" id="password" name="password" placeholder="Min 6 characters" required>
+                            <button type="button" class="toggle-password" data-target="password" aria-label="Show password">👁</button>
+                        </div>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="field-label" for="confirm_password">Confirm Password</label>
+                        <div class="password-field">
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required>
+                            <button type="button" class="toggle-password" data-target="confirm_password" aria-label="Show password">👁</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn auth-submit" id="signupSubmitBtn">Create Provider Account</button>
+                <p id="signupMessage" class="auth-message" role="alert"></p>
+            </form>
+
+            <p class="auth-switch">
+                Already have a provider account?
+                <a href="../Login%20and%20Signup/login.html">Login Here</a>
+            </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="../Dashboard/dashboard.html" class="logo">Fix<span>ora.</span></a>
+                <p>Making home services easier, safer and more reliable. Empowering trusted professionals across Pakistan.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Provider Portal</h3>
+                <a href="../Dashboard/dashboard.html">Dashboard</a>
+                <a href="../Manage%20Services/services.html">Manage Services</a>
+                <a href="../Booking%20Requests/bookings.html">Booking Requests</a>
+                <a href="../Availability/availability.html">Availability</a>
+            </div>
+            <div class="footer-links">
+                <h3>Service Categories</h3>
+                <a href="../Manage%20Services/services.html">Plumbing</a>
+                <a href="../Manage%20Services/services.html">Electrical Work</a>
+                <a href="../Manage%20Services/services.html">AC Repair</a>
+                <a href="../Manage%20Services/services.html">Cleaning &amp; Painting</a>
+            </div>
+            <div class="footer-links">
+                <h3>Account</h3>
+                <a href="../Profile/profile.html">My Profile</a>
+                <a href="../Reviews/reviews.html">Customer Reviews</a>
+                <a href="../Login%20and%20Signup/login.html">Provider Login</a>
+                <a href="../Login%20and%20Signup/signup.html">Provider Signup</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Fixora. All rights reserved.</p>
+            <p>Service Provider Module &bull; Built for Fixora Home Services</p>
+        </div>
+    </footer>
+
+    <script src="../../Shared/js/store.js"></script>
+    <script src="../../Shared/js/utils.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

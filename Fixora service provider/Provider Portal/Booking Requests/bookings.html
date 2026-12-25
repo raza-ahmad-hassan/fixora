@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Requests | Fixora Provider</title>
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
+    <link rel="stylesheet" href="../../Shared/css/portal.css">
+</head>
+<body>
+    <div class="portal-shell">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="providerSidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <a href="../Dashboard/dashboard.html" class="logo">Fix<span>ora.</span></a>
+                    <span class="sidebar-role-tag">Provider</span>
+                </div>
+
+                <nav class="sidebar-nav" aria-label="Provider navigation">
+                    <a href="../Dashboard/dashboard.html" class="sidebar-link"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+                    <a href="../Profile/profile.html" class="sidebar-link"><span class="nav-icon">👤</span><span>My Profile</span></a>
+                    <a href="../Manage%20Services/services.html" class="sidebar-link"><span class="nav-icon">🛠️</span><span>Manage Services</span></a>
+                    <a href="../Availability/availability.html" class="sidebar-link"><span class="nav-icon">🗓️</span><span>Availability</span></a>
+                    <a href="../Booking%20Requests/bookings.html" class="sidebar-link active"><span class="nav-icon">📋</span><span>Booking Requests</span></a>
+                    <a href="../Reviews/reviews.html" class="sidebar-link"><span class="nav-icon">⭐</span><span>Reviews</span></a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar" id="sidebarAvatar">FP</div>
+                    <div class="sidebar-user-meta">
+                        <strong id="sidebarProviderName">Provider</strong>
+                        <span id="sidebarProviderCategory">Service Provider</span>
+                    </div>
+                </div>
+                <a href="../Login%20and%20Signup/login.html" class="sidebar-link logout-link" data-logout-btn>
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="portal-main">
+            <header class="portal-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="topbar-title">
+                        <h1>Booking Requests</h1>
+                        <p>Review customer requests, accept or reject jobs, and mark completed work</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <a href="../Profile/profile.html" class="nav-user-link" id="topbarUserLink">👤 Provider</a>
+                    <button type="button" class="nav-logout-btn" data-logout-btn>Logout</button>
+                </div>
+            </header>
+
+            <main class="portal-content">
+                <section class="panel">
+                    <div class="toolbar">
+                        <div class="filter-tabs" id="bookingStatusTabs">
+                            <button type="button" class="filter-tab active" data-status="All">All <span id="countAll">(0)</span></button>
+                            <button type="button" class="filter-tab" data-status="Pending">Pending <span id="countPending">(0)</span></button>
+                            <button type="button" class="filter-tab" data-status="Accepted">Accepted <span id="countAccepted">(0)</span></button>
+                            <button type="button" class="filter-tab" data-status="Completed">Completed <span id="countCompleted">(0)</span></button>
+                            <button type="button" class="filter-tab" data-status="Rejected">Rejected <span id="countRejected">(0)</span></button>
+                            <button type="button" class="filter-tab" data-status="Cancelled">Cancelled <span id="countCancelled">(0)</span></button>
+                        </div>
+
+                        <div class="search-box">
+                            <input type="search" id="bookingSearchInput" placeholder="Search booking ID, customer, address...">
+                        </div>
+                    </div>
+                </section>
+
+                <section id="bookingsList" class="booking-list"></section>
+            </main>
+
+            <footer class="footer">
+                <div class="container footer-grid">
+                    <div class="footer-about">
+                        <a href="../Dashboard/dashboard.html" class="logo">Fix<span>ora.</span></a>
+                        <p>Making home services easier, safer and more reliable. Empowering trusted professionals across Pakistan.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Provider Portal</h3>
+                        <a href="../Dashboard/dashboard.html">Dashboard</a>
+                        <a href="../Manage%20Services/services.html">Manage Services</a>
+                        <a href="../Booking%20Requests/bookings.html">Booking Requests</a>
+                        <a href="../Availability/availability.html">Availability</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Service Categories</h3>
+                        <a href="../Manage%20Services/services.html">Plumbing</a>
+                        <a href="../Manage%20Services/services.html">Electrical Work</a>
+                        <a href="../Manage%20Services/services.html">AC Repair</a>
+                        <a href="../Manage%20Services/services.html">Cleaning &amp; Painting</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Account</h3>
+                        <a href="../Profile/profile.html">My Profile</a>
+                        <a href="../Reviews/reviews.html">Customer Reviews</a>
+                        <a href="../Login%20and%20Signup/login.html">Provider Login</a>
+                        <a href="../Login%20and%20Signup/signup.html">Provider Signup</a>
+                    </div>
+                </div>
+                <div class="container footer-bottom">
+                    <p>&copy; 2026 Fixora. All rights reserved.</p>
+                    <p>Service Provider Module &bull; Built for Fixora Home Services</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="../../Shared/js/store.js"></script>
+    <script src="../../Shared/js/utils.js"></script>
+    <script src="bookings.js"></script>
+</body>
+</html>

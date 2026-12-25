@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Availability Schedule | Fixora Provider</title>
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
+    <link rel="stylesheet" href="../../Shared/css/portal.css">
+</head>
+<body>
+    <div class="portal-shell">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="providerSidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <a href="../Dashboard/dashboard.html" class="logo">Fix<span>ora.</span></a>
+                    <span class="sidebar-role-tag">Provider</span>
+                </div>
+
+                <nav class="sidebar-nav" aria-label="Provider navigation">
+                    <a href="../Dashboard/dashboard.html" class="sidebar-link"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+                    <a href="../Profile/profile.html" class="sidebar-link"><span class="nav-icon">👤</span><span>My Profile</span></a>
+                    <a href="../Manage%20Services/services.html" class="sidebar-link"><span class="nav-icon">🛠️</span><span>Manage Services</span></a>
+                    <a href="../Availability/availability.html" class="sidebar-link active"><span class="nav-icon">🗓️</span><span>Availability</span></a>
+                    <a href="../Booking%20Requests/bookings.html" class="sidebar-link"><span class="nav-icon">📋</span><span>Booking Requests</span></a>
+                    <a href="../Reviews/reviews.html" class="sidebar-link"><span class="nav-icon">⭐</span><span>Reviews</span></a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar" id="sidebarAvatar">FP</div>
+                    <div class="sidebar-user-meta">
+                        <strong id="sidebarProviderName">Provider</strong>
+                        <span id="sidebarProviderCategory">Service Provider</span>
+                    </div>
+                </div>
+                <a href="../Login%20and%20Signup/login.html" class="sidebar-link logout-link" data-logout-btn>
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="portal-main">
+            <header class="portal-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="topbar-title">
+                        <h1>Availability Management</h1>
+                        <p>Set your weekly working days and hours (overlapping or invalid ranges are blocked)</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" class="btn btn-sm" id="saveAvailabilityBtn">Save Weekly Schedule</button>
+                </div>
+            </header>
+
+            <main class="portal-content">
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Weekly Working Schedule</h2>
+                            <p>Toggle any day available/unavailable and add one or more non-overlapping time slots</p>
+                        </div>
+                    </div>
+
+                    <div id="availabilityList" class="availability-list"></div>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <div class="container footer-grid">
+                    <div class="footer-about">
+                        <a href="../Dashboard/dashboard.html" class="logo">Fix<span>ora.</span></a>
+                        <p>Making home services easier, safer and more reliable. Empowering trusted professionals across Pakistan.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Provider Portal</h3>
+                        <a href="../Dashboard/dashboard.html">Dashboard</a>
+                        <a href="../Manage%20Services/services.html">Manage Services</a>
+                        <a href="../Booking%20Requests/bookings.html">Booking Requests</a>
+                        <a href="../Availability/availability.html">Availability</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Service Categories</h3>
+                        <a href="../Manage%20Services/services.html">Plumbing</a>
+                        <a href="../Manage%20Services/services.html">Electrical Work</a>
+                        <a href="../Manage%20Services/services.html">AC Repair</a>
+                        <a href="../Manage%20Services/services.html">Cleaning &amp; Painting</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Account</h3>
+                        <a href="../Profile/profile.html">My Profile</a>
+                        <a href="../Reviews/reviews.html">Customer Reviews</a>
+                        <a href="../Login%20and%20Signup/login.html">Provider Login</a>
+                        <a href="../Login%20and%20Signup/signup.html">Provider Signup</a>
+                    </div>
+                </div>
+                <div class="container footer-bottom">
+                    <p>&copy; 2026 Fixora. All rights reserved.</p>
+                    <p>Service Provider Module &bull; Built for Fixora Home Services</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="../../Shared/js/store.js"></script>
+    <script src="../../Shared/js/utils.js"></script>
+    <script src="availability.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixora | Service Provider Portal</title>
+    <script src="Shared/js/store.js"></script>
+    <script>
+        if (window.FixoraStore && window.FixoraStore.getCurrentProvider()) {
+            window.location.replace('Provider%20Portal/Dashboard/dashboard.html');
+        } else {
+            window.location.replace('Provider%20Portal/Login%20and%20Signup/login.html');
+        }
+    </script>
+</head>
+<body style="font-family: Inter, Arial, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #F5F7FB; color: #26364B;">
+    <p>Redirecting to <a href="Provider%20Portal/Login%20and%20Signup/login.html" style="color: #5B9BF5; font-weight: 600;">Fixora Provider Login</a>...</p>
+</body>
+</html>
