@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories | Fixora Admin</title>
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
+    <link rel="stylesheet" href="../../Shared/css/portal.css">
+    <link rel="stylesheet" href="manage-categories.css">
+</head>
+<body>
+    <div class="portal-shell">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="adminSidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <a href="../Admin%20Dashboard/admin-dashboard.html" class="logo">Fix<span>ora.</span></a>
+                    <span class="sidebar-role-tag">Admin</span>
+                </div>
+
+                <nav class="sidebar-nav" aria-label="Admin navigation">
+                    <a href="../Admin%20Dashboard/admin-dashboard.html" class="sidebar-link">
+                        <span class="nav-icon">📊</span><span>Dashboard</span>
+                    </a>
+                    <a href="../Manage%20Customers%20%26%20Providers/manage-users.html" class="sidebar-link">
+                        <span class="nav-icon">👥</span><span>Customers &amp; Providers</span>
+                    </a>
+                    <a href="../Manage%20Categories/manage-categories.html" class="sidebar-link active">
+                        <span class="nav-icon">🗂️</span><span>Manage Categories</span>
+                    </a>
+                    <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html" class="sidebar-link">
+                        <span class="nav-icon">📋</span><span>Bookings &amp; Reviews</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar" id="sidebarAvatar">MA</div>
+                    <div class="sidebar-user-meta">
+                        <strong id="sidebarAdminName">Mudassir Amin</strong>
+                        <span id="sidebarAdminRole">Administrator</span>
+                    </div>
+                </div>
+                <a href="../Admin%20Login/admin-login.html" class="sidebar-link logout-link" data-admin-logout-btn>
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="portal-main">
+            <header class="portal-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="topbar-title">
+                        <h1>Manage Categories</h1>
+                        <p>Organize home service categories available across Fixora</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" class="btn btn-sm" id="openAddCategoryBtn">+ Add New Category</button>
+                    <button type="button" class="nav-logout-btn" data-admin-logout-btn>Logout</button>
+                </div>
+            </header>
+
+            <main class="portal-content">
+                <section class="panel">
+                    <div class="toolbar">
+                        <div class="filter-tabs" id="categoryStatusTabs">
+                            <button type="button" class="filter-tab active" data-status="All">All Categories</button>
+                            <button type="button" class="filter-tab" data-status="Active">Active</button>
+                            <button type="button" class="filter-tab" data-status="Inactive">Inactive</button>
+                        </div>
+
+                        <div class="search-box">
+                            <input type="search" id="categorySearchInput" placeholder="Search categories...">
+                        </div>
+                    </div>
+                </section>
+
+                <section id="categoriesGrid" class="services-grid"></section>
+            </main>
+
+            <footer class="footer">
+                <div class="container footer-grid">
+                    <div class="footer-about">
+                        <a href="../Admin%20Dashboard/admin-dashboard.html" class="logo">Fix<span>ora.</span></a>
+                        <p>Making home services easier, safer and more reliable. Centralized administration for the Fixora platform.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Admin Portal</h3>
+                        <a href="../Admin%20Dashboard/admin-dashboard.html">Dashboard</a>
+                        <a href="../Manage%20Customers%20%26%20Providers/manage-users.html">Customers &amp; Providers</a>
+                        <a href="../Manage%20Categories/manage-categories.html">Manage Categories</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html">Bookings &amp; Reviews</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Operations</h3>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html?status=Pending">Pending Bookings</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#reviews">Review Moderation</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#complaints">Complaints &amp; Disputes</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Account</h3>
+                        <a href="../Admin%20Login/admin-login.html" data-admin-logout-btn>Logout</a>
+                    </div>
+                </div>
+                <div class="container footer-bottom">
+                    <p>&copy; 2026 Fixora. All rights reserved.</p>
+                    <p>Admin Module &bull; Built for Fixora Home Services</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Add / Edit Category Modal -->
+    <div class="modal-backdrop" id="categoryModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="categoryModalTitle">Add New Category</h2>
+                <button type="button" class="modal-close" id="closeCategoryModal" aria-label="Close">&times;</button>
+            </div>
+
+            <form id="categoryForm" novalidate>
+                <input type="hidden" id="categoryId">
+
+                <div class="form-group">
+                    <label for="categoryName">Category Name</label>
+                    <input type="text" id="categoryName" placeholder="e.g., Appliance Repair" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoryDescription">Category Description</label>
+                    <textarea id="categoryDescription" rows="3" placeholder="Briefly describe what services belong in this category..." required></textarea>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="categoryIcon">Category Icon (Optional)</label>
+                        <input type="text" id="categoryIcon" placeholder="e.g., 🛠️" maxlength="8">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryStatus">Status</label>
+                        <select id="categoryStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="icon-picker-row">
+                    <span>Quick icons:</span>
+                    <button type="button" class="icon-chip" data-icon="🔧">🔧</button>
+                    <button type="button" class="icon-chip" data-icon="⚡">⚡</button>
+                    <button type="button" class="icon-chip" data-icon="❄️">❄️</button>
+                    <button type="button" class="icon-chip" data-icon="🎨">🎨</button>
+                    <button type="button" class="icon-chip" data-icon="🧹">🧹</button>
+                    <button type="button" class="icon-chip" data-icon="🪚">🪚</button>
+                    <button type="button" class="icon-chip" data-icon="🔌">🔌</button>
+                    <button type="button" class="icon-chip" data-icon="🛠️">🛠️</button>
+                </div>
+
+                <p class="form-error-text" id="categoryFormError"></p>
+
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="cancelCategoryModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-sm" id="saveCategoryBtn">Save Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-backdrop" id="deleteCategoryModal" aria-hidden="true">
+        <div class="modal-card confirm-modal-card">
+            <div class="modal-header">
+                <h2>Delete Category</h2>
+                <button type="button" class="modal-close" id="closeDeleteModal" aria-label="Close">&times;</button>
+            </div>
+            <p class="confirm-message" id="deleteCategoryMessage"></p>
+            <div class="modal-footer-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn btn-danger-soft btn-sm" id="confirmDeleteBtn">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../Shared/js/store.js"></script>
+    <script src="../../Shared/js/utils.js"></script>
+    <script src="manage-categories.js"></script>
+</body>
+</html>

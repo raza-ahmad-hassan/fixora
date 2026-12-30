@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Fixora</title>
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
+    <link rel="stylesheet" href="../../Shared/css/portal.css">
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+    <div class="portal-shell">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="adminSidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <a href="admin-dashboard.html" class="logo">Fix<span>ora.</span></a>
+                    <span class="sidebar-role-tag">Admin</span>
+                </div>
+
+                <nav class="sidebar-nav" aria-label="Admin navigation">
+                    <a href="../Admin%20Dashboard/admin-dashboard.html" class="sidebar-link active">
+                        <span class="nav-icon">📊</span><span>Dashboard</span>
+                    </a>
+                    <a href="../Manage%20Customers%20%26%20Providers/manage-users.html" class="sidebar-link">
+                        <span class="nav-icon">👥</span><span>Customers &amp; Providers</span>
+                    </a>
+                    <a href="../Manage%20Categories/manage-categories.html" class="sidebar-link">
+                        <span class="nav-icon">🗂️</span><span>Manage Categories</span>
+                    </a>
+                    <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html" class="sidebar-link">
+                        <span class="nav-icon">📋</span><span>Bookings &amp; Reviews</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar" id="sidebarAvatar">MA</div>
+                    <div class="sidebar-user-meta">
+                        <strong id="sidebarAdminName">Mudassir Amin</strong>
+                        <span id="sidebarAdminRole">Administrator</span>
+                    </div>
+                </div>
+                <a href="../Admin%20Login/admin-login.html" class="sidebar-link logout-link" data-admin-logout-btn>
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="portal-main">
+            <header class="portal-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="topbar-title">
+                        <h1>Admin Dashboard</h1>
+                        <p id="topbarSubtitle">Fixora Platform Overview &amp; Operations</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="notif-wrapper" id="notifWrapper">
+                        <button type="button" class="notif-btn" id="notifBtn" aria-label="Admin Notifications" aria-expanded="false">
+                            <span aria-hidden="true">🔔</span>
+                            <span class="notif-badge" id="notifUnreadCount">0</span>
+                        </button>
+                        <div class="notif-dropdown" id="notifDropdown" hidden>
+                            <div class="notif-dropdown-head">
+                                <div>
+                                    <strong>Notifications</strong>
+                                    <span id="notifSubLabel">0 unread</span>
+                                </div>
+                                <button type="button" class="notif-mark-all" id="markAllReadBtn">Mark all as read</button>
+                            </div>
+                            <div class="notif-dropdown-list" id="notifDropdownList"></div>
+                        </div>
+                    </div>
+                    <span class="nav-user-link" id="topbarAdminLink">🛡️ Mudassir Amin</span>
+                    <button type="button" class="nav-logout-btn" data-admin-logout-btn>Logout</button>
+                </div>
+            </header>
+
+            <section class="portal-hero">
+                <div>
+                    <span class="eyebrow">FIXORA ADMIN PORTAL</span>
+                    <h2 id="welcomeHeading">Welcome back, Mudassir Amin!</h2>
+                    <p>Monitor platform users, service categories, live bookings, and customer reviews in one place.</p>
+                </div>
+                <div class="hero-actions">
+                    <a href="../Manage%20Categories/manage-categories.html" class="btn btn-outline btn-sm">+ Manage Categories</a>
+                    <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html" class="btn btn-sm">Review Bookings</a>
+                </div>
+            </section>
+
+            <main class="portal-content">
+                <section class="stats-grid admin-stats-grid" aria-label="Platform statistics">
+                    <a href="../Manage%20Customers%20%26%20Providers/manage-users.html?type=Customer" class="stat-card stat-card-link">
+                        <div class="stat-info">
+                            <span>Total Members</span>
+                            <h2 id="statTotalCustomers">0</h2>
+                        </div>
+                        <div class="stat-icon">👤</div>
+                    </a>
+
+                    <a href="../Manage%20Customers%20%26%20Providers/manage-users.html?type=Customer&status=Active" class="stat-card stat-card-link">
+                        <div class="stat-info">
+                            <span>Active Members</span>
+                            <h2 id="statActiveMembers">0</h2>
+                        </div>
+                        <div class="stat-icon green">✅</div>
+                    </a>
+
+                    <a href="../Manage%20Customers%20%26%20Providers/manage-users.html?type=Provider" class="stat-card stat-card-link">
+                        <div class="stat-info">
+                            <span>Service Providers</span>
+                            <h2 id="statTotalProviders">0</h2>
+                        </div>
+                        <div class="stat-icon blue">🛠️</div>
+                    </a>
+
+                    <a href="../Manage%20Customers%20%26%20Providers/manage-users.html?type=Provider&status=Active" class="stat-card stat-card-link">
+                        <div class="stat-info">
+                            <span>Active Providers</span>
+                            <h2 id="statActiveProviders">0</h2>
+                        </div>
+                        <div class="stat-icon green">⚡</div>
+                    </a>
+
+                    <a href="../Manage%20Customers%20%26%20Providers/manage-users.html?type=Provider&verification=Pending%20Verification" class="stat-card stat-card-link">
+                        <div class="stat-info">
+                            <span>Pending Verifications</span>
+                            <h2 id="statPendingVerifications">0</h2>
+                        </div>
+                        <div class="stat-icon yellow">🪪</div>
+                    </a>
+
+                    <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#bookings" class="stat-card stat-card-link">
+                        <div class="stat-info">
+                            <span>Total Bookings</span>
+                            <h2 id="statTotalBookings">0</h2>
+                        </div>
+                        <div class="stat-icon">📋</div>
+                    </a>
+
+                    <a href="../Manage%20Categories/manage-categories.html" class="stat-card stat-card-link">
+                        <div class="stat-info">
+                            <span>Total Categories</span>
+                            <h2 id="statTotalCategories">0</h2>
+                        </div>
+                        <div class="stat-icon green">🗂️</div>
+                    </a>
+
+                    <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html?status=Pending#bookings" class="stat-card stat-card-link">
+                        <div class="stat-info">
+                            <span>Pending Bookings</span>
+                            <h2 id="statPendingBookings">0</h2>
+                        </div>
+                        <div class="stat-icon yellow">⏳</div>
+                    </a>
+
+                    <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#reviews" class="stat-card stat-card-link">
+                        <div class="stat-info">
+                            <span>Total Reviews</span>
+                            <h2 id="statTotalReviews">0</h2>
+                        </div>
+                        <div class="stat-icon">⭐</div>
+                    </a>
+
+                    <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html?complaintStatus=Pending#complaints" class="stat-card stat-card-link">
+                        <div class="stat-info">
+                            <span>Pending Complaints</span>
+                            <h2 id="statPendingComplaints">0</h2>
+                        </div>
+                        <div class="stat-icon yellow">⚖️</div>
+                    </a>
+
+                    <a href="#notifWrapper" class="stat-card stat-card-link" id="statUnreadNotifCard">
+                        <div class="stat-info">
+                            <span>Unread Notifications</span>
+                            <h2 id="statUnreadNotifications">0</h2>
+                        </div>
+                        <div class="stat-icon blue">🔔</div>
+                    </a>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Quick Actions</h2>
+                            <p>Jump straight to key administration modules</p>
+                        </div>
+                    </div>
+                    <div class="quick-actions-grid">
+                        <a href="../Manage%20Customers%20%26%20Providers/manage-users.html" class="quick-action-card">
+                            <div class="quick-action-icon">👥</div>
+                            <div><strong>Manage Customers &amp; Providers</strong><span>Search, filter &amp; account status</span></div>
+                        </a>
+                        <a href="../Manage%20Categories/manage-categories.html" class="quick-action-card">
+                            <div class="quick-action-icon">🗂️</div>
+                            <div><strong>Manage Categories</strong><span>Add, edit or remove services</span></div>
+                        </a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html" class="quick-action-card">
+                            <div class="quick-action-icon">📋</div>
+                            <div><strong>Manage Bookings &amp; Reviews</strong><span>Track orders &amp; moderate feedback</span></div>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="admin-activity-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Recent Customer Registrations</h2>
+                                <p>Latest customers on Fixora</p>
+                            </div>
+                            <a href="../Manage%20Customers%20%26%20Providers/manage-users.html?type=Customer" class="panel-link">View All &rarr;</a>
+                        </div>
+                        <div id="recentCustomersContainer"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Recent Provider Registrations</h2>
+                                <p>Latest registered service providers</p>
+                            </div>
+                            <a href="../Manage%20Customers%20%26%20Providers/manage-users.html?type=Provider" class="panel-link">View All &rarr;</a>
+                        </div>
+                        <div id="recentProvidersContainer"></div>
+                    </div>
+                </section>
+
+                <section class="admin-activity-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Recent Bookings</h2>
+                                <p>Latest service bookings across the platform</p>
+                            </div>
+                            <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#bookings" class="panel-link">Manage Bookings &rarr;</a>
+                        </div>
+                        <div id="recentBookingsContainer"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Recent Reviews</h2>
+                                <p>Latest verified customer feedback</p>
+                            </div>
+                            <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#reviews" class="panel-link">Manage Reviews &rarr;</a>
+                        </div>
+                        <div id="recentReviewsContainer"></div>
+                    </div>
+                </section>
+
+                <section class="admin-activity-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Provider Verification Decisions</h2>
+                                <p>Recent approvals and rejections</p>
+                            </div>
+                            <a href="../Manage%20Customers%20%26%20Providers/manage-users.html?type=Provider" class="panel-link">Manage Providers &rarr;</a>
+                        </div>
+                        <div id="recentVerificationsContainer"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Recent Complaints &amp; Resolutions</h2>
+                                <p>Latest customer disputes and outcomes</p>
+                            </div>
+                            <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#complaints" class="panel-link">Manage Complaints &rarr;</a>
+                        </div>
+                        <div id="recentComplaintsContainer"></div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <div class="container footer-grid">
+                    <div class="footer-about">
+                        <a href="admin-dashboard.html" class="logo">Fix<span>ora.</span></a>
+                        <p>Making home services easier, safer and more reliable. Centralized administration for the Fixora platform.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Admin Portal</h3>
+                        <a href="../Admin%20Dashboard/admin-dashboard.html">Dashboard</a>
+                        <a href="../Manage%20Customers%20%26%20Providers/manage-users.html">Customers &amp; Providers</a>
+                        <a href="../Manage%20Categories/manage-categories.html">Manage Categories</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html">Bookings &amp; Reviews</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Operations</h3>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html?status=Pending">Pending Bookings</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#reviews">Review Moderation</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#complaints">Complaints &amp; Disputes</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Account</h3>
+                        <a href="../Admin%20Login/admin-login.html" data-admin-logout-btn>Logout</a>
+                    </div>
+                </div>
+                <div class="container footer-bottom">
+                    <p>&copy; 2026 Fixora. All rights reserved.</p>
+                    <p>Admin Module &bull; Built for Fixora Home Services</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="../../Shared/js/store.js"></script>
+    <script src="../../Shared/js/utils.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

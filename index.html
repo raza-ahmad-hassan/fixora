@@ -2,14 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=Customer%20Home%20Page/home/index.html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fixora | Home Services Made Simple</title>
+    <title>Fixora | Admin Portal</title>
     <script>
-        window.location.replace("Customer%20Home%20Page/home/index.html");
+        (function () {
+            try {
+                var raw = localStorage.getItem('fixora_admin_session') || sessionStorage.getItem('fixora_admin_session');
+                var parsed = raw ? JSON.parse(raw) : null;
+                if (parsed && parsed.email) {
+                    window.location.replace('Admin%20Module/Admin%20Dashboard/admin-dashboard.html');
+                    return;
+                }
+            } catch (e) {}
+            window.location.replace('Admin%20Module/Admin%20Login/admin-login.html');
+        })();
     </script>
 </head>
-<body style="font-family: Arial, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #F5F7FB; color: #26364B;">
-    <p>Redirecting to <a href="Customer%20Home%20Page/home/index.html" style="color: #5B9BF5; font-weight: 600;">Fixora Home Page</a>...</p>
+<body style="font-family: Inter, Arial, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #F5F7FB; color: #26364B;">
+    <p>Redirecting to <a href="Admin%20Module/Admin%20Login/admin-login.html" style="color: #5B9BF5; font-weight: 600;">Fixora Admin Login</a>...</p>
 </body>
 </html>

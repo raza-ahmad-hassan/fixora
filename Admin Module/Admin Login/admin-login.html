@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Fixora</title>
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
+    <link rel="stylesheet" href="admin-login.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="admin-login.html" class="logo">Fix<span>ora.</span></a>
+            <nav class="nav-links">
+                <span class="provider-pill">Admin Portal</span>
+                <a href="admin-login.html" class="active">Admin Login</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="admin-login.html" class="btn btn-sm">Admin Sign In</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <section class="auth-card">
+            <div class="auth-heading">
+                <div class="auth-icon">🛡️</div>
+                <h1>Admin Login</h1>
+                <p>Sign in to manage Fixora users, categories, bookings, and reviews.</p>
+            </div>
+
+            <div id="authBanner" class="auth-banner success" hidden></div>
+
+            <form id="adminLoginForm" novalidate>
+                <div class="auth-field">
+                    <label class="field-label" for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter admin email" autocomplete="username" required>
+                    <small class="field-error" id="emailError"></small>
+                </div>
+
+                <div class="auth-field">
+                    <label class="field-label" for="password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" data-target="password" aria-label="Show password">👁</button>
+                    </div>
+                    <small class="field-error" id="passwordError"></small>
+                </div>
+
+                <div class="auth-options">
+                    <label class="remember">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <span class="demo-badge">Demo Auth</span>
+                </div>
+
+                <button type="submit" class="btn auth-submit" id="loginSubmitBtn">Login to Admin Dashboard</button>
+                <p id="loginMessage" class="auth-message" role="alert"></p>
+            </form>
+
+            <div class="demo-hint">
+                <strong>Demo Admin:</strong> admin@fixora.pk &bull; <strong>Password:</strong> admin123
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="admin-login.html" class="logo">Fix<span>ora.</span></a>
+                <p>Making home services easier, safer and more reliable. Centralized administration for the Fixora platform.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Admin Portal</h3>
+                <a href="admin-login.html">Admin Login</a>
+                <a href="../Admin%20Dashboard/admin-dashboard.html">Admin Dashboard</a>
+                <a href="../Manage%20Customers%20%26%20Providers/manage-users.html">Customers &amp; Providers</a>
+                <a href="../Manage%20Categories/manage-categories.html">Manage Categories</a>
+            </div>
+            <div class="footer-links">
+                <h3>Operations</h3>
+                <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#bookings">Manage Bookings</a>
+                <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#reviews">Review Moderation</a>
+                <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#complaints">Complaints &amp; Disputes</a>
+            </div>
+            <div class="footer-links">
+                <h3>Platform</h3>
+                <a href="../Manage%20Categories/manage-categories.html">Plumbing &amp; Electrical</a>
+                <a href="../Manage%20Categories/manage-categories.html">AC Repair &amp; Painting</a>
+                <a href="../Manage%20Categories/manage-categories.html">Cleaning &amp; Carpentry</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Fixora. All rights reserved.</p>
+            <p>Admin Module &bull; Built for Fixora Home Services</p>
+        </div>
+    </footer>
+
+    <script src="../../Shared/js/store.js"></script>
+    <script src="../../Shared/js/utils.js"></script>
+    <script src="admin-login.js"></script>
+</body>
+</html>

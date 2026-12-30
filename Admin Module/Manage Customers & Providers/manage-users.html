@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Customers &amp; Providers | Fixora Admin</title>
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
+    <link rel="stylesheet" href="../../Shared/css/portal.css">
+    <link rel="stylesheet" href="manage-users.css">
+</head>
+<body>
+    <div class="portal-shell">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="adminSidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <a href="../Admin%20Dashboard/admin-dashboard.html" class="logo">Fix<span>ora.</span></a>
+                    <span class="sidebar-role-tag">Admin</span>
+                </div>
+
+                <nav class="sidebar-nav" aria-label="Admin navigation">
+                    <a href="../Admin%20Dashboard/admin-dashboard.html" class="sidebar-link">
+                        <span class="nav-icon">📊</span><span>Dashboard</span>
+                    </a>
+                    <a href="../Manage%20Customers%20%26%20Providers/manage-users.html" class="sidebar-link active">
+                        <span class="nav-icon">👥</span><span>Customers &amp; Providers</span>
+                    </a>
+                    <a href="../Manage%20Categories/manage-categories.html" class="sidebar-link">
+                        <span class="nav-icon">🗂️</span><span>Manage Categories</span>
+                    </a>
+                    <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html" class="sidebar-link">
+                        <span class="nav-icon">📋</span><span>Bookings &amp; Reviews</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar" id="sidebarAvatar">MA</div>
+                    <div class="sidebar-user-meta">
+                        <strong id="sidebarAdminName">Mudassir Amin</strong>
+                        <span id="sidebarAdminRole">Administrator</span>
+                    </div>
+                </div>
+                <a href="../Admin%20Login/admin-login.html" class="sidebar-link logout-link" data-admin-logout-btn>
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="portal-main">
+            <header class="portal-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="topbar-title">
+                        <h1>Manage Customers &amp; Providers</h1>
+                        <p>View platform users, inspect details, and manage account activation status</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="nav-user-link" id="topbarAdminLink">🛡️ Mudassir Amin</span>
+                    <button type="button" class="nav-logout-btn" data-admin-logout-btn>Logout</button>
+                </div>
+            </header>
+
+            <main class="portal-content">
+                <section class="panel">
+                    <div class="users-toolbar">
+                        <div class="filter-group">
+                            <div class="filter-tabs" id="userTypeTabs">
+                                <button type="button" class="filter-tab active" data-type="All">All Users</button>
+                                <button type="button" class="filter-tab" data-type="Customer">Members (Customers) <span id="customerCountBadge">(0)</span></button>
+                                <button type="button" class="filter-tab" data-type="Provider">Service Providers <span id="providerCountBadge">(0)</span></button>
+                            </div>
+                        </div>
+
+                        <div class="users-controls">
+                            <select id="statusFilterSelect" class="status-select" aria-label="Filter by account status">
+                                <option value="All">All Statuses</option>
+                                <option value="Active">Active Only</option>
+                                <option value="Inactive">Inactive Only</option>
+                            </select>
+
+                            <select id="verificationFilterSelect" class="status-select" aria-label="Filter providers by verification status">
+                                <option value="All">All Verifications</option>
+                                <option value="Pending Verification">Pending Verification</option>
+                                <option value="Verified">Verified</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+
+                            <div class="search-box">
+                                <input type="search" id="userSearchInput" placeholder="Search by name or email...">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel" id="customersSection">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Members (Customers) Management</h2>
+                            <p>Registered Fixora members, booking counts, and account status</p>
+                        </div>
+                        <span class="section-count-pill" id="customersShowingLabel">0 members</span>
+                    </div>
+                    <div id="customersTableContainer"></div>
+                </section>
+
+                <section class="panel" id="providersSection">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Service Providers Management</h2>
+                            <p>Registered Fixora service providers, experience, verification, and account status</p>
+                        </div>
+                        <span class="section-count-pill" id="providersShowingLabel">0 providers</span>
+                    </div>
+                    <div id="providersTableContainer"></div>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <div class="container footer-grid">
+                    <div class="footer-about">
+                        <a href="../Admin%20Dashboard/admin-dashboard.html" class="logo">Fix<span>ora.</span></a>
+                        <p>Making home services easier, safer and more reliable. Centralized administration for the Fixora platform.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Admin Portal</h3>
+                        <a href="../Admin%20Dashboard/admin-dashboard.html">Dashboard</a>
+                        <a href="../Manage%20Customers%20%26%20Providers/manage-users.html">Customers &amp; Providers</a>
+                        <a href="../Manage%20Categories/manage-categories.html">Manage Categories</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html">Bookings &amp; Reviews</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Operations</h3>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html?status=Pending">Pending Bookings</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#reviews">Review Moderation</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#complaints">Complaints &amp; Disputes</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Account</h3>
+                        <a href="../Admin%20Login/admin-login.html" data-admin-logout-btn>Logout</a>
+                    </div>
+                </div>
+                <div class="container footer-bottom">
+                    <p>&copy; 2026 Fixora. All rights reserved.</p>
+                    <p>Admin Module &bull; Built for Fixora Home Services</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- User Details Modal -->
+    <div class="modal-backdrop" id="userDetailsModal" aria-hidden="true">
+        <div class="modal-card modal-card-lg">
+            <div class="modal-header">
+                <h2 id="detailsModalTitle">User Details</h2>
+                <button type="button" class="modal-close" id="closeDetailsModal" aria-label="Close">&times;</button>
+            </div>
+            <div id="userDetailsBody"></div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-backdrop" id="confirmActionModal" aria-hidden="true">
+        <div class="modal-card confirm-modal-card">
+            <div class="modal-header">
+                <h2 id="confirmModalTitle">Confirm Action</h2>
+                <button type="button" class="modal-close" id="closeConfirmModal" aria-label="Close">&times;</button>
+            </div>
+            <p id="confirmModalMessage" class="confirm-message"></p>
+            <div class="confirm-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="cancelConfirmBtn">Cancel</button>
+                <button type="button" class="btn btn-sm" id="proceedConfirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Provider Verification Rejection Modal -->
+    <div class="modal-backdrop" id="rejectProviderModal" aria-hidden="true">
+        <div class="modal-card confirm-modal-card">
+            <div class="modal-header">
+                <h2>Reject Provider Verification</h2>
+                <button type="button" class="modal-close" id="closeRejectModal" aria-label="Close">&times;</button>
+            </div>
+            <form id="rejectProviderForm" novalidate>
+                <p id="rejectProviderSubtitle" class="confirm-message" style="margin-bottom: 14px;"></p>
+                <div class="form-group">
+                    <label for="rejectionReasonInput">Rejection Reason</label>
+                    <textarea id="rejectionReasonInput" rows="3" placeholder="Explain why this provider's verification is rejected..." required></textarea>
+                </div>
+                <p class="form-error-text" id="rejectReasonError"></p>
+                <div class="confirm-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="cancelRejectBtn">Cancel</button>
+                    <button type="submit" class="btn btn-danger-soft btn-sm">Confirm Rejection</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../Shared/js/store.js"></script>
+    <script src="../../Shared/js/utils.js"></script>
+    <script src="manage-users.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings &amp; Reviews | Fixora Admin</title>
+    <link rel="stylesheet" href="../../Shared/css/global.css">
+    <link rel="stylesheet" href="../../Shared/css/footer.css">
+    <link rel="stylesheet" href="../../Shared/css/portal.css">
+    <link rel="stylesheet" href="manage-bookings-reviews.css">
+</head>
+<body>
+    <div class="portal-shell">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="adminSidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <a href="../Admin%20Dashboard/admin-dashboard.html" class="logo">Fix<span>ora.</span></a>
+                    <span class="sidebar-role-tag">Admin</span>
+                </div>
+
+                <nav class="sidebar-nav" aria-label="Admin navigation">
+                    <a href="../Admin%20Dashboard/admin-dashboard.html" class="sidebar-link">
+                        <span class="nav-icon">📊</span><span>Dashboard</span>
+                    </a>
+                    <a href="../Manage%20Customers%20%26%20Providers/manage-users.html" class="sidebar-link">
+                        <span class="nav-icon">👥</span><span>Customers &amp; Providers</span>
+                    </a>
+                    <a href="../Manage%20Categories/manage-categories.html" class="sidebar-link">
+                        <span class="nav-icon">🗂️</span><span>Manage Categories</span>
+                    </a>
+                    <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html" class="sidebar-link active">
+                        <span class="nav-icon">📋</span><span>Bookings &amp; Reviews</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar" id="sidebarAvatar">MA</div>
+                    <div class="sidebar-user-meta">
+                        <strong id="sidebarAdminName">Mudassir Amin</strong>
+                        <span id="sidebarAdminRole">Administrator</span>
+                    </div>
+                </div>
+                <a href="../Admin%20Login/admin-login.html" class="sidebar-link logout-link" data-admin-logout-btn>
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="portal-main">
+            <header class="portal-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="topbar-title">
+                        <h1>Manage Bookings &amp; Reviews</h1>
+                        <p>Monitor platform bookings, update statuses, and moderate customer reviews</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="nav-user-link" id="topbarAdminLink">🛡️ Mudassir Amin</span>
+                    <button type="button" class="nav-logout-btn" data-admin-logout-btn>Logout</button>
+                </div>
+            </header>
+
+            <main class="portal-content">
+                <!-- Section Switcher Tabs -->
+                <section class="panel section-switcher-panel">
+                    <div class="section-tabs" role="tablist">
+                        <button type="button" class="section-tab active" data-section="bookings" role="tab" aria-selected="true">
+                            📋 Manage Bookings <span class="tab-pill" id="tabBookingsCount">0</span>
+                        </button>
+                        <button type="button" class="section-tab" data-section="reviews" role="tab" aria-selected="false">
+                            ⭐ Manage Reviews <span class="tab-pill" id="tabReviewsCount">0</span>
+                        </button>
+                        <button type="button" class="section-tab" data-section="complaints" role="tab" aria-selected="false">
+                            ⚖️ Complaints &amp; Disputes <span class="tab-pill" id="tabComplaintsCount">0</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- SECTION A: MANAGE BOOKINGS -->
+                <section id="bookingsSection" class="section-block">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>All Platform Bookings</h2>
+                                <p>Track booking progress and update booking statuses across Fixora</p>
+                            </div>
+                        </div>
+
+                        <div class="toolbar">
+                            <div class="filter-tabs" id="bookingStatusTabs">
+                                <button type="button" class="filter-tab active" data-status="All">All <span id="bCountAll">(0)</span></button>
+                                <button type="button" class="filter-tab" data-status="Pending">Pending <span id="bCountPending">(0)</span></button>
+                                <button type="button" class="filter-tab" data-status="Accepted">Accepted <span id="bCountAccepted">(0)</span></button>
+                                <button type="button" class="filter-tab" data-status="Completed">Completed <span id="bCountCompleted">(0)</span></button>
+                                <button type="button" class="filter-tab" data-status="Rejected">Rejected <span id="bCountRejected">(0)</span></button>
+                                <button type="button" class="filter-tab" data-status="Cancelled">Cancelled <span id="bCountCancelled">(0)</span></button>
+                            </div>
+
+                            <div class="search-box">
+                                <input type="search" id="bookingSearchInput" placeholder="Search booking ID, customer, provider...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="bookingsTablePanel" class="panel" style="margin-top: 20px;">
+                        <div id="bookingsListContainer"></div>
+                    </div>
+                </section>
+
+                <!-- SECTION B: MANAGE REVIEWS -->
+                <section id="reviewsSection" class="section-block" hidden>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Customer Reviews &amp; Moderation</h2>
+                                <p>Inspect customer feedback and hide or remove inappropriate reviews</p>
+                            </div>
+                        </div>
+
+                        <div class="toolbar">
+                            <div class="filter-tabs" id="reviewRatingTabs">
+                                <button type="button" class="filter-tab active" data-rating="0">All Ratings</button>
+                                <button type="button" class="filter-tab" data-rating="5">5 ★</button>
+                                <button type="button" class="filter-tab" data-rating="4">4 ★</button>
+                                <button type="button" class="filter-tab" data-rating="3">3 ★</button>
+                                <button type="button" class="filter-tab" data-rating="2">2 ★</button>
+                                <button type="button" class="filter-tab" data-rating="1">1 ★</button>
+                            </div>
+
+                            <div class="search-box">
+                                <input type="search" id="reviewSearchInput" placeholder="Search customer, provider, review text...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="reviewsListContainer" class="booking-list" style="margin-top: 20px;"></div>
+                </section>
+
+                <!-- SECTION C: COMPLAINTS & DISPUTES -->
+                <section id="complaintsSection" class="section-block" hidden>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Customer Complaints &amp; Disputes</h2>
+                                <p>Investigate customer-submitted complaints, review related bookings, and record resolutions</p>
+                            </div>
+                        </div>
+
+                        <div class="toolbar">
+                            <div class="filter-tabs" id="complaintStatusTabs">
+                                <button type="button" class="filter-tab active" data-cstatus="All">All <span id="cCountAll">(0)</span></button>
+                                <button type="button" class="filter-tab" data-cstatus="Pending">Pending <span id="cCountPending">(0)</span></button>
+                                <button type="button" class="filter-tab" data-cstatus="Under Review">Under Review <span id="cCountUnderReview">(0)</span></button>
+                                <button type="button" class="filter-tab" data-cstatus="Resolved">Resolved <span id="cCountResolved">(0)</span></button>
+                                <button type="button" class="filter-tab" data-cstatus="Rejected">Rejected <span id="cCountRejected">(0)</span></button>
+                            </div>
+
+                            <div class="search-box">
+                                <input type="search" id="complaintSearchInput" placeholder="Search complaint ID, customer, provider...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel" style="margin-top: 20px;">
+                        <div id="complaintsListContainer"></div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <div class="container footer-grid">
+                    <div class="footer-about">
+                        <a href="../Admin%20Dashboard/admin-dashboard.html" class="logo">Fix<span>ora.</span></a>
+                        <p>Making home services easier, safer and more reliable. Centralized administration for the Fixora platform.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Admin Portal</h3>
+                        <a href="../Admin%20Dashboard/admin-dashboard.html">Dashboard</a>
+                        <a href="../Manage%20Customers%20%26%20Providers/manage-users.html">Customers &amp; Providers</a>
+                        <a href="../Manage%20Categories/manage-categories.html">Manage Categories</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html">Bookings &amp; Reviews</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Operations</h3>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html?status=Pending">Pending Bookings</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#reviews">Review Moderation</a>
+                        <a href="../Manage%20Bookings%20%26%20Reviews/manage-bookings-reviews.html#complaints">Complaints &amp; Disputes</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Account</h3>
+                        <a href="../Admin%20Login/admin-login.html" data-admin-logout-btn>Logout</a>
+                    </div>
+                </div>
+                <div class="container footer-bottom">
+                    <p>&copy; 2026 Fixora. All rights reserved.</p>
+                    <p>Admin Module &bull; Built for Fixora Home Services</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Details Modal (Bookings & Reviews) -->
+    <div class="modal-backdrop" id="detailsModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="detailsModalTitle">Details</h2>
+                <button type="button" class="modal-close" id="closeDetailsModal" aria-label="Close">&times;</button>
+            </div>
+            <div id="detailsModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-backdrop" id="confirmModal" aria-hidden="true">
+        <div class="modal-card confirm-modal-card">
+            <div class="modal-header">
+                <h2 id="confirmModalTitle">Confirm Action</h2>
+                <button type="button" class="modal-close" id="closeConfirmModal" aria-label="Close">&times;</button>
+            </div>
+            <p id="confirmModalMessage" class="confirm-message"></p>
+            <div class="modal-footer-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="cancelConfirmBtn">Cancel</button>
+                <button type="button" class="btn btn-sm" id="proceedConfirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaint Resolution / Rejection Modal -->
+    <div class="modal-backdrop" id="complaintActionModal" aria-hidden="true">
+        <div class="modal-card confirm-modal-card">
+            <div class="modal-header">
+                <h2 id="complaintActionTitle">Update Complaint</h2>
+                <button type="button" class="modal-close" id="closeComplaintActionModal" aria-label="Close">&times;</button>
+            </div>
+            <form id="complaintActionForm" novalidate>
+                <input type="hidden" id="complaintActionId">
+                <input type="hidden" id="complaintActionTargetStatus">
+                <p id="complaintActionSubtitle" class="confirm-message" style="margin-bottom: 14px;"></p>
+                <div class="form-group">
+                    <label for="complaintAdminNoteInput" id="complaintNoteLabel">Admin Resolution Note</label>
+                    <textarea id="complaintAdminNoteInput" rows="3" placeholder="Enter investigation notes or resolution details..." required></textarea>
+                </div>
+                <p class="form-error-text" id="complaintActionError"></p>
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="cancelComplaintActionBtn">Cancel</button>
+                    <button type="submit" class="btn btn-sm" id="submitComplaintActionBtn">Save Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../Shared/js/store.js"></script>
+    <script src="../../Shared/js/utils.js"></script>
+    <script src="manage-bookings-reviews.js"></script>
+</body>
+</html>
