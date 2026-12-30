@@ -10,7 +10,7 @@
     // Demo Admin Account (kept strictly separate from Provider & Customer accounts)
     const DEMO_ADMIN = {
         id: 'admin-1',
-        name: 'Mudassir Amin',
+        name: 'Admin',
         role: 'Super Admin',
         email: 'admin@fixora.pk',
         password: 'admin123',
