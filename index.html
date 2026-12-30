@@ -3,22 +3,355 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fixora | Admin Portal</title>
+    <title>Fixora | Customer, Provider &amp; Admin Portals</title>
+    <link rel="stylesheet" href="Shared/css/global.css">
+    <link rel="stylesheet" href="Shared/css/navbar.css">
+    <link rel="stylesheet" href="Shared/css/footer.css">
+    <style>
+        .hub-hero {
+            padding: 64px 0 42px;
+            text-align: center;
+            background: linear-gradient(135deg, #F5F7FB, #EAF3FF);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hub-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .hub-hero h1 {
+            color: var(--heading);
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .hub-hero h1 span {
+            color: var(--primary);
+        }
+
+        .hub-hero p {
+            max-width: 640px;
+            margin: 0 auto 28px;
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        .hub-quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 22px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--white);
+            color: var(--heading);
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            background: var(--primary-light);
+        }
+
+        .hub-section {
+            padding: 58px 0 76px;
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 28px;
+        }
+
+        .portal-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 32px 26px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-4px);
+            border-color: #BFD7FB;
+            box-shadow: 0 16px 36px rgba(38, 54, 75, 0.11);
+        }
+
+        .portal-card-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            background: var(--primary-light);
+            margin-bottom: 18px;
+        }
+
+        .portal-card-icon.provider {
+            background: #ECFDF3;
+        }
+
+        .portal-card-icon.admin {
+            background: #FEF3C7;
+        }
+
+        .portal-card h2 {
+            color: var(--heading);
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .portal-card p {
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .portal-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 22px;
+            color: var(--heading);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .portal-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .portal-features li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .portal-card-actions {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .portal-card-actions .btn,
+        .portal-card-actions .btn-outline {
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .demo-note {
+            margin-top: 14px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .demo-note strong {
+            color: var(--heading);
+        }
+
+        @media (max-width: 960px) {
+            .hub-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="logo">Fix<span>ora.</span></a>
+
+            <button class="menu-toggle" id="hubMenuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+            <nav class="nav-links" id="hubNavLinks">
+                <a href="index.html" class="active">All Portals</a>
+                <a href="Customer%20Home%20Page/home/index.html">Customer</a>
+                <a href="Fixora%20service%20provider/index.html">Service Provider</a>
+                <a href="Admin%20Module/Admin%20Login/admin-login.html">Admin</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="Customer%20Home%20Page/home/index.html" class="btn btn-sm">Open Customer Site</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hub-hero">
+            <div class="container">
+                <span class="hub-eyebrow">Fixora Home Services Platform</span>
+                <h1>All Three Portals, <span>One Platform.</span></h1>
+                <p>
+                    Choose your portal below to browse and book trusted home services,
+                    manage your provider business, or administer the Fixora platform.
+                </p>
+                <div class="hub-quick-actions">
+                    <a href="Customer%20Home%20Page/home/index.html" class="btn">🏠 Customer Home Page</a>
+                    <a href="Fixora%20service%20provider/Provider%20Portal/Login%20and%20Signup/login.html" class="btn-outline">🛠️ Service Provider Portal</a>
+                    <a href="Admin%20Module/Admin%20Login/admin-login.html" class="btn-outline">🛡️ Admin Portal</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="hub-section">
+            <div class="container">
+                <h2 class="section-title" style="text-align:center;">Choose Your Fixora Portal</h2>
+                <p class="section-subtitle" style="text-align:center;">
+                    Switch smoothly between Customer, Service Provider, and Admin modules from any page.
+                </p>
+
+                <div class="hub-grid">
+                    <!-- Customer Module -->
+                    <article class="portal-card">
+                        <div class="portal-card-icon">🏠</div>
+                        <h2>Customer Portal</h2>
+                        <p>Browse verified professionals, compare services, book appointments, and leave reviews.</p>
+                        <ul class="portal-features">
+                            <li>Explore 8 home services with live search &amp; filters</li>
+                            <li>View provider profiles &amp; contact options</li>
+                            <li>Book services with live PKR cost summary</li>
+                            <li>Track bookings, manage profile &amp; write reviews</li>
+                        </ul>
+                        <div class="portal-card-actions">
+                            <a href="Customer%20Home%20Page/home/index.html" class="btn">Open Customer Home</a>
+                            <a href="Customer%20Home%20Page/Login%20and%20Signup/login.html" class="btn-outline">Customer Login / Signup</a>
+                        </div>
+                        <div class="demo-note">
+                            <strong>Tip:</strong> Sign up directly to test bookings, profile updates, and reviews in demo mode.
+                        </div>
+                    </article>
+
+                    <!-- Service Provider Module -->
+                    <article class="portal-card">
+                        <div class="portal-card-icon provider">🛠️</div>
+                        <h2>Service Provider Portal</h2>
+                        <p>Manage your services, weekly availability, incoming booking requests, and ratings.</p>
+                        <ul class="portal-features">
+                            <li>Real-time dashboard stats &amp; upcoming jobs</li>
+                            <li>Add, edit, toggle &amp; delete services (PKR)</li>
+                            <li>Weekly Mon–Sun availability time slots</li>
+                            <li>Accept/reject bookings &amp; view customer reviews</li>
+                        </ul>
+                        <div class="portal-card-actions">
+                            <a href="Fixora%20service%20provider/Provider%20Portal/Login%20and%20Signup/login.html" class="btn">Provider Login</a>
+                            <a href="Fixora%20service%20provider/Provider%20Portal/Login%20and%20Signup/signup.html" class="btn-outline">Become a Provider</a>
+                        </div>
+                        <div class="demo-note">
+                            <strong>Demo Provider:</strong> ali.plumber@fixora.pk<br>
+                            <strong>Password:</strong> password123
+                        </div>
+                    </article>
+
+                    <!-- Admin Module -->
+                    <article class="portal-card">
+                        <div class="portal-card-icon admin">🛡️</div>
+                        <h2>Admin Portal</h2>
+                        <p>Monitor platform activity, verify providers, manage categories, bookings, reviews, and disputes.</p>
+                        <ul class="portal-features">
+                            <li>Live overview stats &amp; notifications dropdown</li>
+                            <li>Approve/reject provider verifications &amp; users</li>
+                            <li>Full CRUD for service categories</li>
+                            <li>Moderate bookings, reviews &amp; complaints</li>
+                        </ul>
+                        <div class="portal-card-actions">
+                            <a href="Admin%20Module/Admin%20Login/admin-login.html" class="btn">Admin Login</a>
+                            <a href="Admin%20Module/Admin%20Dashboard/admin-dashboard.html" class="btn-outline">Go to Admin Dashboard</a>
+                        </div>
+                        <div class="demo-note">
+                            <strong>Demo Admin:</strong> admin@fixora.pk<br>
+                            <strong>Password:</strong> admin123
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="index.html" class="logo">Fix<span>ora.</span></a>
+                <p>Making home services easier, safer and more reliable. Unified hub for Customer, Service Provider, and Admin portals.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Customer Portal</h3>
+                <a href="Customer%20Home%20Page/home/index.html">Home Page</a>
+                <a href="Customer%20Home%20Page/Services%20and%20Search/services.html">Services &amp; Search</a>
+                <a href="Customer%20Home%20Page/Booking%20Page/booking.html">Book a Service</a>
+                <a href="Customer%20Home%20Page/My%20Bookings/my-bookings.html">My Bookings</a>
+            </div>
+            <div class="footer-links">
+                <h3>Provider Portal</h3>
+                <a href="Fixora%20service%20provider/Provider%20Portal/Login%20and%20Signup/login.html">Provider Login</a>
+                <a href="Fixora%20service%20provider/Provider%20Portal/Login%20and%20Signup/signup.html">Provider Signup</a>
+                <a href="Fixora%20service%20provider/Provider%20Portal/Dashboard/dashboard.html">Dashboard</a>
+                <a href="Fixora%20service%20provider/Provider%20Portal/Manage%20Services/services.html">Manage Services</a>
+            </div>
+            <div class="footer-links">
+                <h3>Admin Portal</h3>
+                <a href="Admin%20Module/Admin%20Login/admin-login.html">Admin Login</a>
+                <a href="Admin%20Module/Admin%20Dashboard/admin-dashboard.html">Admin Dashboard</a>
+                <a href="Admin%20Module/Manage%20Customers%20%26%20Providers/manage-users.html">Customers &amp; Providers</a>
+                <a href="Admin%20Module/Manage%20Categories/manage-categories.html">Manage Categories</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Fixora. All rights reserved.</p>
+            <p>Unified Platform Hub &bull; Customer &bull; Provider &bull; Admin</p>
+        </div>
+    </footer>
+
     <script>
         (function () {
-            try {
-                var raw = localStorage.getItem('fixora_admin_session') || sessionStorage.getItem('fixora_admin_session');
-                var parsed = raw ? JSON.parse(raw) : null;
-                if (parsed && parsed.email) {
-                    window.location.replace('Admin%20Module/Admin%20Dashboard/admin-dashboard.html');
-                    return;
-                }
-            } catch (e) {}
-            window.location.replace('Admin%20Module/Admin%20Login/admin-login.html');
+            const toggle = document.getElementById('hubMenuToggle');
+            const navLinks = document.getElementById('hubNavLinks');
+            if (!toggle || !navLinks) return;
+            toggle.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', String(isOpen));
+            });
         })();
     </script>
-</head>
-<body style="font-family: Inter, Arial, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #F5F7FB; color: #26364B;">
-    <p>Redirecting to <a href="Admin%20Module/Admin%20Login/admin-login.html" style="color: #5B9BF5; font-weight: 600;">Fixora Admin Login</a>...</p>
 </body>
 </html>

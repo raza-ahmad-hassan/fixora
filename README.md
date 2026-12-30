@@ -10,7 +10,7 @@ It is organized into **three frontend portals** running on HTML5, CSS3, and Vani
 | **Service Provider Module** | `Fixora service provider/` | Manage provider profile, services, weekly availability, booking requests & customer reviews | `http://localhost/CIT331/fixora/fixora/Fixora%20service%20provider/index.html` |
 | **Admin Module** | `Admin Module/` | Oversee customers, providers & verifications, categories, bookings, reviews, complaints & notifications | `http://localhost/CIT331/fixora/fixora/Admin%20Module/Admin%20Login/admin-login.html` |
 
-> **Root Redirect:** Opening `http://localhost/CIT331/fixora/fixora/` (`index.html`) redirects to the **Admin Portal** (Admin Dashboard if logged in, otherwise Admin Login).
+> **Main Portal Hub:** Opening `http://localhost/CIT331/fixora/fixora/` (`index.html`) opens the **unified Fixora Portal Hub**, where you can choose between **Customer**, **Service Provider**, and **Admin** portals. Every portal also includes cross-links back to the hub and the other portals.
 
 ---
 
@@ -40,7 +40,7 @@ It is organized into **three frontend portals** running on HTML5, CSS3, and Vani
    ```
 2. Start **Apache** from the **XAMPP Control Panel** (MySQL is **not** required).
 3. Open any portal in your browser:
-   - **Root Entry (Admin Portal):** `http://localhost/CIT331/fixora/fixora/`
+   - **Main Portal Hub (All 3 Portals):** `http://localhost/CIT331/fixora/fixora/`
    - **Customer Home Page:** `http://localhost/CIT331/fixora/fixora/Customer%20Home%20Page/home/index.html`
    - **Service Provider Portal:** `http://localhost/CIT331/fixora/fixora/Fixora%20service%20provider/index.html`
    - **Admin Login:** `http://localhost/CIT331/fixora/fixora/Admin%20Module/Admin%20Login/admin-login.html`
@@ -142,7 +142,7 @@ See also: [`Fixora service provider/README.md`](Fixora%20service%20provider/READ
 
 ```text
 fixora/
-├── index.html                                    # Redirects to Admin Portal (Login or Dashboard)
+├── index.html                                    # Unified Portal Hub (Customer, Provider & Admin)
 ├── README.md                                     # Full project documentation (this file)
 ├── .gitattributes
 ├── .gitignore
