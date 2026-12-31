@@ -1,17 +1,19 @@
 # Dependencies
 node_modules/
-package-lock.json
+client/node_modules/
+server/node_modules/
 
-# Environment & logs
+# Environment variables (never commit secrets)
 .env
-.env.*
-*.log
+server/.env
+client/.env
 
-# OS files
+# Build outputs
+dist/
+client/dist/
+
+# Logs & OS files
+*.log
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# Editor settings
 .vscode/
-.idea/

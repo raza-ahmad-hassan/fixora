@@ -1,0 +1,12 @@
+{
+  "name": "fixora-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Fixora Home Services Platform — React, Node.js, Express, MongoDB, JWT, Admin AI Assistant",
+  "scripts": {
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev"
+  }
+}
