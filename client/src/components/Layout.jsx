@@ -108,7 +108,7 @@ export default function Layout({ children }) {
           <NavLink to="/admin" className="nav-link" onClick={closeSidebar}>
             <span className="nav-icon">🛡️</span>
             <span>Admin Portal</span>
-            <span className="nav-badge admin">AI</span>
+            <span className="nav-badge admin">Admin</span>
           </NavLink>
 
           {user?.role === 'admin' && (

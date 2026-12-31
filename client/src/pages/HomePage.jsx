@@ -128,10 +128,10 @@ export default function HomePage() {
 
           <div className="portal-card">
             <div className="portal-icon admin">🛡️</div>
-            <h3>Admin Portal + AI Assistant</h3>
+            <h3>Admin Portal</h3>
             <p>
-              Verify providers, manage categories, oversee bookings, moderate reviews,
-              resolve disputes, and chat with the live Admin AI Assistant.
+              Secure control panel to verify providers, manage service categories, oversee
+              bookings, moderate reviews, and resolve disputes safely.
             </p>
             <button
               className="btn"

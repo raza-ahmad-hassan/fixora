@@ -24,6 +24,7 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
     fullName: '',
     email: '',
     password: '',
+    confirmPassword: '',
     phone: '',
     city: '',
     address: '',
@@ -53,8 +54,14 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
       if (mode === 'login') {
         loggedUser = await login(form.email, form.password, role);
       } else {
+        if (form.password !== form.confirmPassword) {
+          setError('Passwords do not match. Please re-enter the same password.');
+          setSubmitting(false);
+          return;
+        }
+        const { confirmPassword, ...payload } = form;
         loggedUser = await register({
-          ...form,
+          ...payload,
           role,
         });
       }
@@ -164,6 +171,22 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
               </button>
             </div>
           </div>
+
+          {mode === 'register' && (
+            <div className="form-group">
+              <label>Confirm Password</label>
+              <input
+                className="input"
+                type={showPass ? 'text' : 'password'}
+                name="confirmPassword"
+                value={form.confirmPassword}
+                onChange={update}
+                placeholder="Re-enter your password"
+                minLength={6}
+                required
+              />
+            </div>
+          )}
 
           {mode === 'register' && (
             <>
@@ -276,6 +299,16 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
                 ? 'Sign In'
                 : `Register as ${role.charAt(0).toUpperCase() + role.slice(1)}`}
           </button>
+          <p
+            style={{
+              marginTop: 14,
+              fontSize: 12,
+              textAlign: 'center',
+              color: 'var(--text-light)',
+            }}
+          >
+            Protected with bcrypt password hashing &amp; JWT session security.
+          </p>
         </form>
       </div>
     </div>

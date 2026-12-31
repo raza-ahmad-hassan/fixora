@@ -223,16 +223,13 @@ export default function AdminPortal() {
     <div>
       <div className="section-head">
         <div>
-          <h2>Fixora Admin Control Center</h2>
-          <p>Oversee users, verify providers, manage categories, bookings, reviews, disputes, and use the AI Assistant.</p>
+          <h2>Admin Portal</h2>
+          <p>
+            Protected control panel • Manage users, verify providers, categories, bookings,
+            reviews, and complaints safely.
+          </p>
         </div>
-        <button
-          className="btn"
-          style={{ background: 'var(--purple)' }}
-          onClick={() => switchTab('assistant')}
-        >
-          🤖 Open AI Assistant
-        </button>
+        <span className="badge accepted">🔒 Secure Admin Session</span>
       </div>
 
       <div className="grid-4" style={{ marginBottom: 24 }}>

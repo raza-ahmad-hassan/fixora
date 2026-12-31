@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const { connectDB, getDbStatus } = require('./config/db');
 const { requireDb } = require('./middleware/auth');
+const { securityHeaders, createRateLimiter } = require('./middleware/security');
 
 const authRoutes = require('./routes/auth');
 const categoryRoutes = require('./routes/categories');
@@ -17,6 +18,14 @@ const adminRoutes = require('./routes/admin');
 const assistantRoutes = require('./routes/assistant');
 
 const app = express();
+app.disable('x-powered-by');
+app.use(securityHeaders);
+
+const authLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  message: 'Too many login or registration attempts. Please try again shortly.',
+});
 
 // Middleware
 app.use(
@@ -38,6 +47,8 @@ app.get('/api/health', (req, res) => {
 });
 
 // Mount API routes (require MongoDB connection)
+app.use('/api/auth/login', authLimiter);
+app.use('/api/auth/register', authLimiter);
 app.use('/api/auth', requireDb, authRoutes);
 app.use('/api/categories', requireDb, categoryRoutes);
 app.use('/api/services', requireDb, serviceRoutes);
