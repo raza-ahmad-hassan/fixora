@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import FormattedText from './FormattedText';
 
 export default function AiChatWidget() {
   const { user } = useAuth();
@@ -76,7 +77,7 @@ export default function AiChatWidget() {
           <div className="chat-messages" style={{ padding: 14 }}>
             {messages.map((m, i) => (
               <div key={i} className={`chat-bubble ${m.role}`} style={{ fontSize: 13 }}>
-                {m.text}
+                <FormattedText text={m.text} />
               </div>
             ))}
             {loading && <div className="chat-bubble assistant" style={{ fontSize: 13 }}>Thinking...</div>}

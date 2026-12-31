@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api/client';
 import AuthForm from '../components/AuthForm';
+import FormattedText from '../components/FormattedText';
 
 const QUICK_PROMPTS = [
   'Give me a daily summary',
@@ -602,7 +603,7 @@ export default function AdminPortal() {
           <div className="chat-messages">
             {messages.map((m, idx) => (
               <div key={idx} className={`chat-bubble ${m.role}`}>
-                {m.text}
+                <FormattedText text={m.text} />
               </div>
             ))}
             {chatLoading && (
