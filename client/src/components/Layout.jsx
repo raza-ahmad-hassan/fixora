@@ -57,6 +57,7 @@ export default function Layout({ children }) {
   const closeSidebar = () => setSidebarOpen(false);
 
   const title = PAGE_TITLES[location.pathname] || 'Fixora Platform';
+  const isHome = location.pathname === '/';
 
   const initials = (user?.fullName || 'G')
     .split(' ')
@@ -171,25 +172,17 @@ export default function Layout({ children }) {
             >
               ☰
             </button>
-            <div className="history-nav" aria-label="Page navigation">
-              <button
-                className="hist-btn"
-                onClick={() => navigate(-1)}
-                title="Go Back"
-                aria-label="Go Back"
-              >
-                ←
-              </button>
-              <button
-                className="hist-btn"
-                onClick={() => navigate(1)}
-                title="Go Forward"
-                aria-label="Go Forward"
-              >
-                →
-              </button>
-            </div>
-            <div className="topbar-title">{title}</div>
+            <nav className="breadcrumbs" aria-label="Breadcrumb">
+              <NavLink to="/" className={`crumb ${isHome ? 'current' : ''}`}>
+                Home
+              </NavLink>
+              {!isHome && (
+                <>
+                  <span className="crumb-sep">/</span>
+                  <span className="crumb current">{title}</span>
+                </>
+              )}
+            </nav>
           </div>
 
           <div className="topbar-right">

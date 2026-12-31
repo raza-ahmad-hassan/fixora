@@ -296,24 +296,48 @@ img {
   justify-content: center;
 }
 
-.history-nav {
+.breadcrumbs {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  font-size: 14.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crumb {
+  color: var(--text);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+a.crumb:hover {
+  color: var(--primary-dark);
+}
+
+.crumb.current {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.crumb-sep {
+  color: var(--text-light);
+  font-weight: 400;
 }
 
 .hist-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--heading);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   transition: var(--transition);
 }
 
@@ -321,15 +345,6 @@ img {
   border-color: var(--primary);
   color: var(--primary-dark);
   background: var(--primary-light);
-}
-
-.topbar-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--heading);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .topbar-right {
