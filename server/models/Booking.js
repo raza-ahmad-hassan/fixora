@@ -35,7 +35,9 @@ const bookingSchema = new mongoose.Schema(
       enum: ['Cash on Service', 'Bank Transfer', 'Card on Arrival'],
       default: 'Cash on Service',
     },
-    price: { type: Number, required: true, min: 0 },
+    price: { type: Number, default: 0, min: 0 },
+    proposedPrice: { type: Number, default: 0, min: 0 },
+    agreedPrice: { type: Number, default: 0, min: 0 },
     status: {
       type: String,
       enum: ['pending', 'accepted', 'completed', 'rejected', 'cancelled'],

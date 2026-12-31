@@ -14,7 +14,7 @@ function generateRef() {
 // POST /api/bookings (Customer creates booking)
 router.post('/', protect, authorize('customer'), async (req, res) => {
   try {
-    const { serviceId, date, timeSlot, address, city, phone, notes, paymentMethod } = req.body;
+    const { serviceId, date, timeSlot, address, city, phone, notes, paymentMethod, proposedPrice } = req.body;
     if (!serviceId || !date || !timeSlot || !address) {
       return res.status(400).json({ message: 'Service, date, time slot, and address are required.' });
     }
@@ -51,7 +51,9 @@ router.post('/', protect, authorize('customer'), async (req, res) => {
       phone: phone || req.user.phone || '',
       notes: notes || '',
       paymentMethod: paymentMethod || 'Cash on Service',
-      price: service.price,
+      proposedPrice: proposedPrice ? Math.max(0, Number(proposedPrice)) : 0,
+      agreedPrice: 0,
+      price: proposedPrice ? Math.max(0, Number(proposedPrice)) : Number(service.price || 0),
       status: 'pending',
     });
 
@@ -100,6 +102,80 @@ router.get('/provider', protect, authorize('provider'), async (req, res) => {
       .populate('customer', 'fullName email phone city address')
       .sort({ createdAt: -1 });
     res.json(bookings);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// GET /api/bookings/provider/payments (Provider daily & monthly payment statement)
+router.get('/provider/payments', protect, authorize('provider'), async (req, res) => {
+  try {
+    const bookings = await Booking.find({ provider: req.user._id })
+      .populate('customer', 'fullName email phone')
+      .sort({ date: -1, createdAt: -1 });
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const monthStr = todayStr.slice(0, 7);
+
+    const completed = bookings.filter((b) => b.status === 'completed');
+    const pendingValue = bookings
+      .filter((b) => ['pending', 'accepted'].includes(b.status))
+      .reduce((sum, b) => sum + Number(b.agreedPrice || b.proposedPrice || b.price || 0), 0);
+
+    const getAmount = (b) => Number(b.agreedPrice || b.proposedPrice || b.price || 0);
+
+    const totalEarned = completed.reduce((sum, b) => sum + getAmount(b), 0);
+    const todayEarned = completed
+      .filter((b) => (b.date || '').slice(0, 10) === todayStr)
+      .reduce((sum, b) => sum + getAmount(b), 0);
+    const monthEarned = completed
+      .filter((b) => (b.date || '').slice(0, 7) === monthStr)
+      .reduce((sum, b) => sum + getAmount(b), 0);
+
+    const dailyMap = new Map();
+    const monthlyMap = new Map();
+
+    for (const b of completed) {
+      const amt = getAmount(b);
+      const dayKey = (b.date || b.updatedAt?.toISOString().slice(0, 10) || todayStr).slice(0, 10);
+      const monthKey = dayKey.slice(0, 7);
+
+      const dEntry = dailyMap.get(dayKey) || { date: dayKey, jobs: 0, amount: 0 };
+      dEntry.jobs += 1;
+      dEntry.amount += amt;
+      dailyMap.set(dayKey, dEntry);
+
+      const mEntry = monthlyMap.get(monthKey) || { month: monthKey, jobs: 0, amount: 0 };
+      mEntry.jobs += 1;
+      mEntry.amount += amt;
+      monthlyMap.set(monthKey, mEntry);
+    }
+
+    const dailyStatement = Array.from(dailyMap.values()).sort((a, b) => b.date.localeCompare(a.date));
+    const monthlyStatement = Array.from(monthlyMap.values()).sort((a, b) => b.month.localeCompare(a.month));
+
+    res.json({
+      summary: {
+        todayEarned,
+        monthEarned,
+        totalEarned,
+        pendingValue,
+        completedCount: completed.length,
+        totalBookings: bookings.length,
+      },
+      dailyStatement,
+      monthlyStatement,
+      transactions: bookings.map((b) => ({
+        _id: b._id,
+        referenceId: b.referenceId,
+        date: b.date,
+        customerName: b.customer?.fullName || 'Customer',
+        serviceTitle: b.serviceTitle,
+        paymentMethod: b.paymentMethod,
+        status: b.status,
+        amount: getAmount(b),
+      })),
+    });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -155,7 +231,7 @@ router.patch('/:id/cancel', protect, authorize('customer'), async (req, res) => 
 // PATCH /api/bookings/:id/status (Provider updates booking status)
 router.patch('/:id/status', protect, authorize('provider'), async (req, res) => {
   try {
-    const { status, reason } = req.body;
+    const { status, reason, agreedPrice } = req.body;
     if (!['accepted', 'rejected', 'completed'].includes(status)) {
       return res.status(400).json({ message: 'Invalid status transition.' });
     }
@@ -169,6 +245,11 @@ router.patch('/:id/status', protect, authorize('provider'), async (req, res) => 
     const prevStatus = booking.status;
     booking.status = status;
     if (reason) booking.statusReason = reason;
+    if (agreedPrice !== undefined && agreedPrice !== '') {
+      const val = Math.max(0, Number(agreedPrice) || 0);
+      booking.agreedPrice = val;
+      booking.price = val;
+    }
     await booking.save();
 
     if (status === 'completed' && prevStatus !== 'completed') {

@@ -22,12 +22,12 @@ async function resolveUser(req) {
 }
 
 const SERVICE_GUIDE = [
-  { key: 'plumb', name: 'Plumbing', price: 'From Rs. 1,200', desc: 'Leak fixes, pipe repairs, faucet & bathroom fittings.' },
-  { key: 'electr', name: 'Electrical Work', price: 'From Rs. 1,500', desc: 'Wiring, breaker panels, switches & safety inspections.' },
-  { key: 'ac', name: 'AC Repair', price: 'From Rs. 2,000', desc: 'Split AC servicing, gas refill, cleaning & installation.' },
-  { key: 'paint', name: 'Painting', price: 'From Rs. 3,500', desc: 'Interior walls, exterior touch-ups & smooth finishes.' },
-  { key: 'clean', name: 'Cleaning', price: 'From Rs. 2,200', desc: 'Deep kitchen, bathroom, sofa & full home cleaning.' },
-  { key: 'carpent', name: 'Carpentry', price: 'From Rs. 1,800', desc: 'Furniture assembly, door locks, cabinets & woodwork.' },
+  { key: 'plumb', name: 'Plumbing', desc: 'Leak fixes, pipe repairs, faucet & bathroom fittings.' },
+  { key: 'electr', name: 'Electrical Work', desc: 'Wiring, breaker panels, switches & safety inspections.' },
+  { key: 'ac', name: 'AC Repair', desc: 'Split AC servicing, gas refill, cleaning & installation.' },
+  { key: 'paint', name: 'Painting', desc: 'Interior walls, exterior touch-ups & smooth finishes.' },
+  { key: 'clean', name: 'Cleaning', desc: 'Deep kitchen, bathroom, sofa & full home cleaning.' },
+  { key: 'carpent', name: 'Carpentry', desc: 'Furniture assembly, door locks, cabinets & woodwork.' },
 ];
 
 // POST /api/assistant (Role-aware AI helper for Guests, Customers, Providers & Admins)
@@ -88,17 +88,16 @@ router.post('/', async (req, res) => {
     const matchedService = SERVICE_GUIDE.find((s) => q.includes(s.key));
     if (matchedService) {
       return res.json({
-        reply: `**${matchedService.name}** (${matchedService.price})\n${matchedService.desc}\n\nGo to **Services & Providers** in the sidebar and filter by **${matchedService.name}** to compare verified professionals and book a time slot.`,
-        suggestions: ['How do I book a service?', 'What services are available?', 'Show starting prices'],
+        reply: `**${matchedService.name}** (Custom Quote)\n${matchedService.desc}\n\nGo to **Services & Providers** in the sidebar and filter by **${matchedService.name}**. You and the provider decide the final price directly when booking.`,
+        suggestions: ['How do I book a service?', 'What services are available?', 'How does pricing work?'],
         role: user?.role || 'guest',
       });
     }
 
     // Prices
-    if (q.includes('price') || q.includes('cost') || q.includes('rate') || q.includes('pkr')) {
-      const lines = SERVICE_GUIDE.map((s) => `• **${s.name}:** ${s.price}`).join('\n');
+    if (q.includes('price') || q.includes('cost') || q.includes('rate') || q.includes('pkr') || q.includes('quote')) {
       return res.json({
-        reply: `**Typical Fixora Starting Prices (PKR):**\n${lines}\n\nExact prices are set by each verified Service Provider on their service listing.`,
+        reply: `**Flexible Pricing on Fixora:**\nFixora does not lock in fixed prices. Customers and Service Providers agree on the final price directly based on the job scope.\n\nWhen sending a booking request, you can optionally enter your proposed budget, and the provider confirms the agreed amount before completing the work.`,
         suggestions: ['How do I book a service?', 'I need a plumber', 'I need AC repair'],
         role: user?.role || 'guest',
       });

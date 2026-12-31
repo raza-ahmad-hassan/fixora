@@ -6,37 +6,37 @@ const CATEGORIES = [
     name: 'Plumbing',
     desc: 'Leak fixes, pipe repairs, faucet & bathroom fittings.',
     img: '/images/service-plumbing.jpg',
-    price: 'From Rs. 1,200',
+    price: 'Custom Quote',
   },
   {
     name: 'Electrical Work',
     desc: 'Wiring, breaker panels, switches & safety inspections.',
     img: '/images/service-electrical.jpg',
-    price: 'From Rs. 1,500',
+    price: 'Custom Quote',
   },
   {
     name: 'AC Repair',
     desc: 'Split AC servicing, gas refill, cleaning & installation.',
     img: '/images/service-ac-repair.jpg',
-    price: 'From Rs. 2,000',
+    price: 'Custom Quote',
   },
   {
     name: 'Painting',
     desc: 'Interior walls, exterior touch-ups & smooth finishes.',
     img: '/images/service-painting.jpg',
-    price: 'From Rs. 3,500',
+    price: 'Custom Quote',
   },
   {
     name: 'Cleaning',
     desc: 'Deep kitchen, bathroom, sofa & full home cleaning.',
     img: '/images/service-cleaning.jpg',
-    price: 'From Rs. 2,200',
+    price: 'Custom Quote',
   },
   {
     name: 'Carpentry',
     desc: 'Furniture assembly, door locks, cabinets & woodwork.',
     img: '/images/service-carpentry.jpg',
-    price: 'From Rs. 1,800',
+    price: 'Custom Quote',
   },
 ];
 
@@ -60,8 +60,8 @@ export default function HomePage() {
           </h1>
           <p>
             Find verified professionals for plumbing, electrical work, AC repair,
-            painting, cleaning, and carpentry. Compare transparent prices, ratings, and
-            availability — then book in seconds.
+            painting, cleaning, and carpentry. Compare ratings and availability, agree on
+            your own price directly with the provider, and book in seconds.
           </p>
 
           <form className="hero-search" onSubmit={handleSearch}>

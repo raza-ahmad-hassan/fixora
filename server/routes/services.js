@@ -74,8 +74,8 @@ router.get('/:id', async (req, res) => {
 router.post('/', protect, authorize('provider'), async (req, res) => {
   try {
     const { title, category, description, price, duration, city, image, status } = req.body;
-    if (!title || !category || !description || price === undefined) {
-      return res.status(400).json({ message: 'Title, category, description, and price are required.' });
+    if (!title || !category || !description) {
+      return res.status(400).json({ message: 'Title, category, and description are required.' });
     }
 
     const defaultImg = CATEGORY_IMAGE_MAP[String(category).toLowerCase()] || '/images/service-plumbing.jpg';
@@ -84,7 +84,7 @@ router.post('/', protect, authorize('provider'), async (req, res) => {
       title: String(title).trim(),
       category: String(category).trim(),
       description: String(description).trim(),
-      price: Number(price),
+      price: price ? Math.max(0, Number(price)) : 0,
       duration: duration || '1-2 hours',
       city: city || req.user.city || '',
       image: image || defaultImg,

@@ -105,14 +105,6 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
           </button>
         </div>
 
-        {!health.dbConnected && (
-          <div className="alert info">
-            MongoDB is not connected yet. Set <code>MONGODB_URI</code> in{' '}
-            <code>server/.env</code> (MongoDB Atlas or local MongoDB) to enable sign-in and
-            account registration.
-          </div>
-        )}
-
         {role === 'admin' && mode === 'register' && !adminExists && (
           <div className="alert success">
             No admin account exists yet. You can create the first Fixora Admin account now.

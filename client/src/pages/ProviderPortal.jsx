@@ -19,6 +19,13 @@ export default function ProviderPortal() {
   const [services, setServices] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [reviews, setReviews] = useState([]);
+  const [payments, setPayments] = useState({
+    summary: { todayEarned: 0, monthEarned: 0, totalEarned: 0, pendingValue: 0, completedCount: 0 },
+    dailyStatement: [],
+    monthlyStatement: [],
+    transactions: [],
+  });
+  const [statementView, setStatementView] = useState('daily');
 
   const [serviceForm, setServiceForm] = useState({
     title: '',
@@ -44,14 +51,16 @@ export default function ProviderPortal() {
   const loadData = useCallback(async () => {
     if (!user || user.role !== 'provider' || !health.dbConnected) return;
     try {
-      const [sData, bData, rData] = await Promise.all([
+      const [sData, bData, rData, pData] = await Promise.all([
         api.get('/services/mine'),
         api.get('/bookings/provider'),
         api.get(`/reviews?providerId=${user._id}&includeHidden=true`),
+        api.get('/bookings/provider/payments'),
       ]);
       setServices(Array.isArray(sData) ? sData : []);
       setBookings(Array.isArray(bData) ? bData : []);
       setReviews(Array.isArray(rData) ? rData : []);
+      if (pData && pData.summary) setPayments(pData);
     } catch {
       // silent
     }
@@ -88,14 +97,40 @@ export default function ProviderPortal() {
     );
   }
 
-  const updateBookingStatus = async (id, status) => {
+  const updateBookingStatus = async (id, status, currentPrice = 0) => {
     try {
-      await api.patch(`/bookings/${id}/status`, { status });
+      let agreedPrice;
+      if (status === 'completed') {
+        const entered = window.prompt(
+          'Enter final agreed payment amount in PKR (leave blank to keep current):',
+          currentPrice > 0 ? String(currentPrice) : ''
+        );
+        if (entered === null) return;
+        if (entered.trim() !== '') agreedPrice = Number(entered);
+      }
+      await api.patch(`/bookings/${id}/status`, { status, agreedPrice });
       notify(`Booking marked as ${status}.`, 'success');
       loadData();
     } catch (err) {
       notify(err.message, 'error');
     }
+  };
+
+  const downloadStatementCsv = () => {
+    const rows =
+      statementView === 'daily'
+        ? [['Date', 'Completed Jobs', 'Amount (PKR)'], ...payments.dailyStatement.map((d) => [d.date, d.jobs, d.amount])]
+        : statementView === 'monthly'
+          ? [['Month', 'Completed Jobs', 'Amount (PKR)'], ...payments.monthlyStatement.map((m) => [m.month, m.jobs, m.amount])]
+          : [['Ref', 'Date', 'Customer', 'Service', 'Payment Method', 'Status', 'Amount (PKR)'], ...payments.transactions.map((t) => [t.referenceId, t.date, t.customerName, t.serviceTitle, t.paymentMethod, t.status, t.amount])];
+    const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `fixora-provider-${statementView}-statement.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const saveService = async (e) => {
@@ -223,6 +258,9 @@ export default function ProviderPortal() {
         <button className={`tab-btn ${tab === 'services' ? 'active' : ''}`} onClick={() => setTab('services')}>
           Manage Services ({services.length})
         </button>
+        <button className={`tab-btn ${tab === 'payments' ? 'active' : ''}`} onClick={() => setTab('payments')}>
+          Payments &amp; Statements
+        </button>
         <button className={`tab-btn ${tab === 'availability' ? 'active' : ''}`} onClick={() => setTab('availability')}>
           Weekly Availability
         </button>
@@ -260,7 +298,7 @@ export default function ProviderPortal() {
                     <tr key={b._id}>
                       <td><code>{b.referenceId}</code></td>
                       <td><strong>{b.customer?.fullName}</strong><br /><small>{b.phone || b.customer?.phone}</small></td>
-                      <td>{b.serviceTitle}<br /><small>Rs. {Number(b.price).toLocaleString()}</small></td>
+                      <td>{b.serviceTitle}<br /><small>{Number(b.price) > 0 ? `Rs. ${Number(b.price).toLocaleString()}` : 'Custom Quote'}</small></td>
                       <td>{b.date}<br /><small>{b.timeSlot}</small></td>
                       <td>{b.address}, {b.city}</td>
                       <td><span className={`badge ${b.status}`}>{b.status}</span></td>
@@ -277,7 +315,7 @@ export default function ProviderPortal() {
                             </>
                           )}
                           {b.status === 'accepted' && (
-                            <button className="btn btn-sm" onClick={() => updateBookingStatus(b._id, 'completed')}>
+                            <button className="btn btn-sm" onClick={() => updateBookingStatus(b._id, 'completed', b.agreedPrice || b.proposedPrice || b.price)}>
                               Mark Completed
                             </button>
                           )}
@@ -321,15 +359,14 @@ export default function ProviderPortal() {
                   </select>
                 </div>
                 <div className="form-group">
-                  <label>Price (PKR)</label>
+                  <label>Estimated Price (PKR, Optional)</label>
                   <input
                     className="input"
                     type="number"
                     min="0"
-                    required
                     value={serviceForm.price}
                     onChange={(e) => setServiceForm((f) => ({ ...f, price: e.target.value }))}
-                    placeholder="2500"
+                    placeholder="Leave blank for custom quote"
                   />
                 </div>
               </div>
@@ -412,7 +449,10 @@ export default function ProviderPortal() {
                     <span className={`badge ${s.status}`}>{s.status}</span>
                   </div>
                   <div style={{ fontSize: 13, marginBottom: 8 }}>
-                    {s.category} • <strong>Rs. {Number(s.price).toLocaleString()}</strong>
+                    {s.category} •{' '}
+                    <strong>
+                      {Number(s.price) > 0 ? `Rs. ${Number(s.price).toLocaleString()}` : 'Custom Quote'}
+                    </strong>
                   </div>
                   <div style={{ display: 'flex', gap: 8 }}>
                     <button className="btn btn-outline btn-sm" onClick={() => editService(s)}>Edit</button>
@@ -420,6 +460,160 @@ export default function ProviderPortal() {
                   </div>
                 </div>
               ))
+            )}
+          </div>
+        </div>
+      )}
+
+      {tab === 'payments' && (
+        <div>
+          <div className="grid-4" style={{ marginBottom: 20 }}>
+            <div className="stat-card">
+              <div className="stat-label">Today&apos;s Payment</div>
+              <div className="stat-value">Rs. {Number(payments.summary.todayEarned || 0).toLocaleString()}</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-label">This Month&apos;s Payment</div>
+              <div className="stat-value">Rs. {Number(payments.summary.monthEarned || 0).toLocaleString()}</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-label">Total Earned</div>
+              <div className="stat-value">Rs. {Number(payments.summary.totalEarned || 0).toLocaleString()}</div>
+              <div className="stat-sub">{payments.summary.completedCount || 0} completed job(s)</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-label">Pending / Upcoming</div>
+              <div className="stat-value">Rs. {Number(payments.summary.pendingValue || 0).toLocaleString()}</div>
+            </div>
+          </div>
+
+          <div className="card">
+            <div className="section-head" style={{ marginBottom: 14 }}>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  className={`tab-btn ${statementView === 'daily' ? 'active' : ''}`}
+                  onClick={() => setStatementView('daily')}
+                >
+                  Daily Statement
+                </button>
+                <button
+                  className={`tab-btn ${statementView === 'monthly' ? 'active' : ''}`}
+                  onClick={() => setStatementView('monthly')}
+                >
+                  Monthly Statement
+                </button>
+                <button
+                  className={`tab-btn ${statementView === 'transactions' ? 'active' : ''}`}
+                  onClick={() => setStatementView('transactions')}
+                >
+                  All Transactions
+                </button>
+              </div>
+              <button className="btn btn-outline btn-sm" onClick={downloadStatementCsv}>
+                Download CSV
+              </button>
+            </div>
+
+            {statementView === 'daily' && (
+              payments.dailyStatement.length === 0 ? (
+                <div className="empty-state">
+                  <h3>No daily earnings recorded yet</h3>
+                  <p>Completed jobs with agreed payments will automatically appear in your daily statement.</p>
+                </div>
+              ) : (
+                <div className="table-wrap">
+                  <table className="table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Completed Jobs</th>
+                        <th>Total Earned</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {payments.dailyStatement.map((d) => (
+                        <tr key={d.date}>
+                          <td><strong>{d.date}</strong></td>
+                          <td>{d.jobs}</td>
+                          <td><strong>Rs. {Number(d.amount).toLocaleString()}</strong></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )
+            )}
+
+            {statementView === 'monthly' && (
+              payments.monthlyStatement.length === 0 ? (
+                <div className="empty-state">
+                  <h3>No monthly earnings recorded yet</h3>
+                  <p>Your monthly payment totals will appear automatically as you complete jobs.</p>
+                </div>
+              ) : (
+                <div className="table-wrap">
+                  <table className="table">
+                    <thead>
+                      <tr>
+                        <th>Month</th>
+                        <th>Completed Jobs</th>
+                        <th>Total Earned</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {payments.monthlyStatement.map((m) => (
+                        <tr key={m.month}>
+                          <td><strong>{m.month}</strong></td>
+                          <td>{m.jobs}</td>
+                          <td><strong>Rs. {Number(m.amount).toLocaleString()}</strong></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )
+            )}
+
+            {statementView === 'transactions' && (
+              payments.transactions.length === 0 ? (
+                <div className="empty-state">
+                  <h3>No transactions yet</h3>
+                  <p>All customer bookings and payments will be listed here.</p>
+                </div>
+              ) : (
+                <div className="table-wrap">
+                  <table className="table">
+                    <thead>
+                      <tr>
+                        <th>Ref</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {payments.transactions.map((t) => (
+                        <tr key={t._id}>
+                          <td><code>{t.referenceId}</code></td>
+                          <td>{t.date}</td>
+                          <td>{t.customerName}</td>
+                          <td>{t.serviceTitle}</td>
+                          <td>{t.paymentMethod}</td>
+                          <td><span className={`badge ${t.status}`}>{t.status}</span></td>
+                          <td>
+                            <strong>
+                              {Number(t.amount) > 0 ? `Rs. ${Number(t.amount).toLocaleString()}` : 'Custom Quote'}
+                            </strong>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )
             )}
           </div>
         </div>

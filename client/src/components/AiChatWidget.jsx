@@ -14,13 +14,13 @@ export default function AiChatWidget() {
     user?.role === 'admin'
       ? ['Give me a daily summary', 'Which providers need verification?', 'What should I prioritize next?']
       : user?.role === 'provider'
-        ? ['Check my provider stats', 'How do I get verified?', 'Show starting prices']
-        : ['What services are available?', 'Show starting prices', 'How do I book a service?'];
+        ? ['Check my provider stats', 'How do I get verified?', 'How does pricing work?']
+        : ['What services are available?', 'How does pricing work?', 'How do I book a service?'];
 
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: "Hi! I'm the **Fixora AI Helper**. Ask me about services, PKR prices, booking steps, or your account.",
+      text: "Hi! I'm the **Fixora AI Helper**. Ask me about services, flexible pricing, booking steps, or your account.",
       suggestions: defaultPrompts,
     },
   ]);

@@ -26,7 +26,7 @@ const serviceSchema = new mongoose.Schema(
     },
     price: {
       type: Number,
-      required: [true, 'Price in PKR is required'],
+      default: 0,
       min: 0,
     },
     duration: {

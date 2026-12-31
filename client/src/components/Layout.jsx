@@ -13,7 +13,7 @@ const PAGE_TITLES = {
 };
 
 export default function Layout({ children }) {
-  const { user, logout, health, checkHealth } = useAuth();
+  const { user, logout, health } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -186,21 +186,6 @@ export default function Layout({ children }) {
           </div>
 
           <div className="topbar-right">
-            <button
-              className="status-pill"
-              onClick={checkHealth}
-              title="Click to re-check API & MongoDB connection"
-            >
-              <span className={`status-dot ${health.dbConnected ? 'online' : ''}`} />
-              <span>
-                {health.dbConnected
-                  ? 'MongoDB Connected'
-                  : health.apiOnline
-                    ? 'API Online • DB Pending'
-                    : 'Server Offline'}
-              </span>
-            </button>
-
             {user && (
               <div style={{ position: 'relative' }}>
                 <button

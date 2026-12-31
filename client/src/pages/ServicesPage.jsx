@@ -42,6 +42,7 @@ export default function ServicesPage() {
     city: '',
     phone: '',
     notes: '',
+    proposedPrice: '',
     paymentMethod: 'Cash on Service',
   });
   const [bookingSubmitting, setBookingSubmitting] = useState(false);
@@ -96,6 +97,7 @@ export default function ServicesPage() {
       city: user.city || '',
       phone: user.phone || '',
       notes: '',
+      proposedPrice: '',
       paymentMethod: 'Cash on Service',
     });
     setBookingService(svc);
@@ -124,7 +126,7 @@ export default function ServicesPage() {
       <div className="section-head">
         <div>
           <h2>Browse Home Services &amp; Providers</h2>
-          <p>Live listings from MongoDB. Verified providers appear with their ratings and PKR pricing.</p>
+          <p>Compare verified providers and agree on the final price directly with each other.</p>
         </div>
         <div className="tabs" style={{ border: 'none', marginBottom: 0, paddingBottom: 0 }}>
           <button
@@ -173,13 +175,6 @@ export default function ServicesPage() {
         </div>
       </div>
 
-      {!health.dbConnected && (
-        <div className="alert info">
-          Database is not connected yet. Connect MongoDB / MongoDB Atlas in <code>server/.env</code> to
-          load live services and providers.
-        </div>
-      )}
-
       {loading ? (
         <div className="card empty-state">Loading live listings...</div>
       ) : viewMode === 'services' ? (
@@ -217,7 +212,9 @@ export default function ServicesPage() {
                     {Number(svc.provider?.ratingAvg || 0).toFixed(1)} ({svc.provider?.ratingCount || 0})
                   </div>
                   <div className="service-meta">
-                    <span className="price-tag">Rs. {Number(svc.price).toLocaleString()}</span>
+                    <span className="price-tag">
+                      {Number(svc.price) > 0 ? `Rs. ${Number(svc.price).toLocaleString()}` : 'Custom Quote'}
+                    </span>
                     <button className="btn btn-sm" onClick={() => openBooking(svc)}>
                       Book Now
                     </button>
@@ -275,8 +272,12 @@ export default function ServicesPage() {
               <button className="hist-btn" onClick={() => setBookingService(null)}>✕</button>
             </div>
             <p style={{ fontSize: 13.5, marginBottom: 14 }}>
-              Provider: <strong>{bookingService.provider?.fullName}</strong> • Price:{' '}
-              <strong>Rs. {Number(bookingService.price).toLocaleString()}</strong>
+              Provider: <strong>{bookingService.provider?.fullName}</strong> • Pricing:{' '}
+              <strong>
+                {Number(bookingService.price) > 0
+                  ? `Rs. ${Number(bookingService.price).toLocaleString()} (Negotiable)`
+                  : 'Agreed directly with provider'}
+              </strong>
             </p>
             <form onSubmit={submitBooking}>
               <div className="form-grid">
@@ -333,17 +334,30 @@ export default function ServicesPage() {
                   onChange={(e) => setBookingForm((f) => ({ ...f, address: e.target.value }))}
                 />
               </div>
-              <div className="form-group">
-                <label>Payment Method</label>
-                <select
-                  className="select"
-                  value={bookingForm.paymentMethod}
-                  onChange={(e) => setBookingForm((f) => ({ ...f, paymentMethod: e.target.value }))}
-                >
-                  <option>Cash on Service</option>
-                  <option>Bank Transfer</option>
-                  <option>Card on Arrival</option>
-                </select>
+              <div className="form-grid">
+                <div className="form-group">
+                  <label>Payment Method</label>
+                  <select
+                    className="select"
+                    value={bookingForm.paymentMethod}
+                    onChange={(e) => setBookingForm((f) => ({ ...f, paymentMethod: e.target.value }))}
+                  >
+                    <option>Cash on Service</option>
+                    <option>Bank Transfer</option>
+                    <option>Card on Arrival</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label>Your Offer / Budget (PKR, Optional)</label>
+                  <input
+                    className="input"
+                    type="number"
+                    min="0"
+                    value={bookingForm.proposedPrice}
+                    onChange={(e) => setBookingForm((f) => ({ ...f, proposedPrice: e.target.value }))}
+                    placeholder="Decide with provider"
+                  />
+                </div>
               </div>
               <div className="form-group">
                 <label>Notes (Optional)</label>
