@@ -14,6 +14,7 @@ const reviewRoutes = require('./routes/reviews');
 const complaintRoutes = require('./routes/complaints');
 const notificationRoutes = require('./routes/notifications');
 const adminRoutes = require('./routes/admin');
+const assistantRoutes = require('./routes/assistant');
 
 const app = express();
 
@@ -46,6 +47,7 @@ app.use('/api/reviews', requireDb, reviewRoutes);
 app.use('/api/complaints', requireDb, complaintRoutes);
 app.use('/api/notifications', requireDb, notificationRoutes);
 app.use('/api/admin', requireDb, adminRoutes);
+app.use('/api/assistant', assistantRoutes);
 
 // Serve built React app in production
 const clientDist = path.join(__dirname, '..', 'client', 'dist');

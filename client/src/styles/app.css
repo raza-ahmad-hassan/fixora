@@ -1098,12 +1098,55 @@ img {
 /* ==================== TOAST ==================== */
 .toast-container {
   position: fixed;
-  bottom: 22px;
+  bottom: 84px;
   right: 22px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   z-index: 100;
+}
+
+/* ==================== FLOATING AI HELPER ==================== */
+.ai-fab-wrap {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.ai-fab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 12px 28px rgba(57, 123, 216, 0.38);
+  transition: var(--transition);
+}
+
+.ai-fab-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(57, 123, 216, 0.45);
+}
+
+.ai-widget-panel {
+  width: min(370px, calc(100vw - 32px));
+  height: 460px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
 }
 
 .toast {

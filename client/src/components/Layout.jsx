@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api/client';
+import AiChatWidget from './AiChatWidget';
 
 const PAGE_TITLES = {
   '/': 'Fixora Home',
@@ -265,6 +266,7 @@ export default function Layout({ children }) {
           <div>Built with React, Node.js, Express, MongoDB &amp; JWT</div>
         </footer>
       </div>
+      <AiChatWidget />
     </div>
   );
 }
