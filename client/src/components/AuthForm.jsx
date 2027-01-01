@@ -51,7 +51,7 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
     setSubmitting(true);
     try {
       let loggedUser;
-      if (mode === 'login') {
+      if (mode === 'login' || role === 'admin') {
         loggedUser = await login(form.email, form.password, role);
       } else {
         if (form.password !== form.confirmPassword) {
@@ -79,31 +79,35 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
         <h2>{title || `${role.charAt(0).toUpperCase() + role.slice(1)} Portal`}</h2>
         <p className="auth-subtitle">
           {subtitle ||
-            `Sign in or register a real ${role} account. No demo accounts are preloaded.`}
+            (role === 'admin'
+              ? 'Sign in with your authorized Fixora Admin account.'
+              : `Sign in or register a real ${role} account. No demo accounts are preloaded.`)}
         </p>
 
-        <div className="tabs" style={{ marginBottom: 18 }}>
-          <button
-            type="button"
-            className={`tab-btn ${mode === 'login' ? 'active' : ''}`}
-            onClick={() => {
-              setMode('login');
-              setError('');
-            }}
-          >
-            Login
-          </button>
-          <button
-            type="button"
-            className={`tab-btn ${mode === 'register' ? 'active' : ''}`}
-            onClick={() => {
-              setMode('register');
-              setError('');
-            }}
-          >
-            Create Account
-          </button>
-        </div>
+        {role !== 'admin' && (
+          <div className="tabs" style={{ marginBottom: 18 }}>
+            <button
+              type="button"
+              className={`tab-btn ${mode === 'login' ? 'active' : ''}`}
+              onClick={() => {
+                setMode('login');
+                setError('');
+              }}
+            >
+              Login
+            </button>
+            <button
+              type="button"
+              className={`tab-btn ${mode === 'register' ? 'active' : ''}`}
+              onClick={() => {
+                setMode('register');
+                setError('');
+              }}
+            >
+              Create Account
+            </button>
+          </div>
+        )}
 
         {role === 'admin' && mode === 'register' && !adminExists && (
           <div className="alert success">

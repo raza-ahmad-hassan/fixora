@@ -88,7 +88,7 @@ export default function AdminPortal() {
         subtitle={
           user && user.role !== 'admin'
             ? `You are logged in as ${user.role}. Sign in with an Admin account to access the control panel.`
-            : 'Sign in with your Admin account or register the first Fixora Admin account (no demo credentials).'
+            : 'Sign in with your authorized Fixora Admin account.'
         }
       />
     );
