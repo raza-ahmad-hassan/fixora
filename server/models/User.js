@@ -55,6 +55,8 @@ const userSchema = new mongoose.Schema(
       enum: ['active', 'inactive'],
       default: 'active',
     },
+    resetPasswordCodeHash: { type: String, select: false, default: null },
+    resetPasswordExpires: { type: Date, select: false, default: null },
     // Provider-specific fields
     serviceCategory: { type: String, trim: true, default: '' },
     experience: { type: Number, default: 0, min: 0 },

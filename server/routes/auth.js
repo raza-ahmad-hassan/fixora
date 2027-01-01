@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const express = require('express');
 const User = require('../models/User');
 const Notification = require('../models/Notification');
@@ -184,6 +185,119 @@ router.put('/change-password', protect, async (req, res) => {
     res.json({ message: 'Password updated successfully.' });
   } catch (err) {
     res.status(500).json({ message: err.message || 'Failed to update password.' });
+  }
+});
+
+// POST /api/auth/forgot-password
+router.post('/forgot-password', async (req, res) => {
+  try {
+    const { email, role } = req.body;
+    if (!email) {
+      return res.status(400).json({ message: 'Please enter your email address.' });
+    }
+
+    const normalizedEmail = String(email).toLowerCase().trim();
+    const user = await User.findOne({ email: normalizedEmail });
+
+    if (!user) {
+      return res.status(404).json({ message: 'No account found with this email address.' });
+    }
+
+    if (role && user.role !== role) {
+      return res.status(403).json({
+        message: `This email belongs to a ${user.role} account. Please use the ${user.role} portal.`,
+      });
+    }
+
+    // Admin accounts require ADMIN_SETUP_KEY to reset (never expose a reset code publicly)
+    if (user.role === 'admin') {
+      return res.json({
+        method: 'admin_setup_key',
+        message: 'For security, enter your Admin Setup Key and new password below to reset the Admin password.',
+      });
+    }
+
+    const resetCode = String(crypto.randomInt(100000, 999999));
+    const codeHash = crypto.createHash('sha256').update(resetCode).digest('hex');
+
+    user.resetPasswordCodeHash = codeHash;
+    user.resetPasswordExpires = new Date(Date.now() + 15 * 60 * 1000);
+    await user.save();
+
+    await Notification.create({
+      recipientRole: 'admin',
+      type: 'password_reset',
+      title: 'Password Reset Requested',
+      message: `${user.fullName} (${user.email}) requested a password reset.`,
+    });
+
+    return res.json({
+      method: 'code',
+      message: 'A 6-digit reset code has been generated. It expires in 15 minutes.',
+      resetCode,
+    });
+  } catch (err) {
+    return res.status(500).json({ message: err.message || 'Could not process password reset request.' });
+  }
+});
+
+// POST /api/auth/reset-password
+router.post('/reset-password', async (req, res) => {
+  try {
+    const { email, role, resetCode, adminSetupKey, newPassword } = req.body;
+    if (!email || !newPassword) {
+      return res.status(400).json({ message: 'Email and new password are required.' });
+    }
+    if (String(newPassword).length < 6) {
+      return res.status(400).json({ message: 'New password must be at least 6 characters long.' });
+    }
+
+    const normalizedEmail = String(email).toLowerCase().trim();
+    const user = await User.findOne({ email: normalizedEmail }).select(
+      '+resetPasswordCodeHash +resetPasswordExpires +password'
+    );
+
+    if (!user) {
+      return res.status(404).json({ message: 'No account found with this email address.' });
+    }
+
+    if (role && user.role !== role) {
+      return res.status(403).json({
+        message: `This email belongs to a ${user.role} account. Please use the ${user.role} portal.`,
+      });
+    }
+
+    if (user.role === 'admin') {
+      const expectedKey = process.env.ADMIN_SETUP_KEY;
+      if (!expectedKey || adminSetupKey !== expectedKey) {
+        return res.status(403).json({
+          message: 'Invalid Admin Setup Key. Password was not changed.',
+        });
+      }
+    } else {
+      if (!resetCode) {
+        return res.status(400).json({ message: 'Please enter the 6-digit reset code.' });
+      }
+      if (!user.resetPasswordCodeHash || !user.resetPasswordExpires) {
+        return res.status(400).json({ message: 'No active reset request found. Request a new code first.' });
+      }
+      if (user.resetPasswordExpires.getTime() < Date.now()) {
+        return res.status(400).json({ message: 'Reset code has expired. Please request a new code.' });
+      }
+      const submittedHash = crypto.createHash('sha256').update(String(resetCode).trim()).digest('hex');
+      if (submittedHash !== user.resetPasswordCodeHash) {
+        return res.status(400).json({ message: 'Invalid reset code. Please check and try again.' });
+      }
+    }
+
+    user.password = newPassword;
+    user.resetPasswordCodeHash = null;
+    user.resetPasswordExpires = null;
+    await user.save();
+
+    return res.json({ message: 'Password reset successfully! You can now sign in with your new password.' });
+  } catch (err) {
+    return res.status(500).json({ message: err.message || 'Could not reset password.' });
   }
 });
 

@@ -14,10 +14,14 @@ const SERVICE_CATEGORIES = [
 
 export default function AuthForm({ role = 'customer', title, subtitle, onSuccess }) {
   const { login, register, health } = useAuth();
-  const [mode, setMode] = useState('login');
+  const [mode, setMode] = useState('login'); // 'login' | 'register' | 'forgot'
+  const [forgotStep, setForgotStep] = useState(role === 'admin' ? 'reset' : 'request'); // 'request' | 'reset'
+  const [resetNotice, setResetNotice] = useState('');
+  const [generatedCode, setGeneratedCode] = useState('');
   const [adminExists, setAdminExists] = useState(true);
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const [form, setForm] = useState({
@@ -32,6 +36,7 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
     experience: '',
     bio: '',
     adminSetupKey: '',
+    resetCode: '',
   });
 
   useEffect(() => {
@@ -45,11 +50,63 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
 
   const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
+  const openForgot = () => {
+    setMode('forgot');
+    setForgotStep(role === 'admin' ? 'reset' : 'request');
+    setError('');
+    setSuccess('');
+    setResetNotice('');
+    setGeneratedCode('');
+    setForm((f) => ({ ...f, password: '', confirmPassword: '', resetCode: '', adminSetupKey: '' }));
+  };
+
+  const backToLogin = () => {
+    setMode('login');
+    setError('');
+    setResetNotice('');
+    setGeneratedCode('');
+    setForm((f) => ({ ...f, confirmPassword: '', resetCode: '', adminSetupKey: '' }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setSuccess('');
     setSubmitting(true);
     try {
+      if (mode === 'forgot') {
+        if (forgotStep === 'request') {
+          const data = await api.post('/auth/forgot-password', { email: form.email, role });
+          setResetNotice(data.message || 'Reset code generated.');
+          if (data.resetCode) setGeneratedCode(data.resetCode);
+          setForgotStep('reset');
+          setSubmitting(false);
+          return;
+        }
+
+        if (form.password !== form.confirmPassword) {
+          setError('Passwords do not match. Please re-enter the same password.');
+          setSubmitting(false);
+          return;
+        }
+
+        const data = await api.post('/auth/reset-password', {
+          email: form.email,
+          role,
+          resetCode: form.resetCode,
+          adminSetupKey: form.adminSetupKey,
+          newPassword: form.password,
+        });
+        setSuccess(data.message || 'Password reset successfully! Please sign in.');
+        setMode('login');
+        setForgotStep(role === 'admin' ? 'reset' : 'request');
+        setResetNotice('');
+        setGeneratedCode('');
+        setForm((f) => ({ ...f, password: '', confirmPassword: '', resetCode: '', adminSetupKey: '' }));
+        setSubmitting(false);
+        return;
+      }
+
       let loggedUser;
       if (mode === 'login' || role === 'admin') {
         loggedUser = await login(form.email, form.password, role);
@@ -59,7 +116,7 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
           setSubmitting(false);
           return;
         }
-        const { confirmPassword, ...payload } = form;
+        const { confirmPassword, resetCode, ...payload } = form;
         loggedUser = await register({
           ...payload,
           role,
@@ -76,15 +133,23 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
   return (
     <div className="auth-wrap">
       <div className="auth-card">
-        <h2>{title || `${role.charAt(0).toUpperCase() + role.slice(1)} Portal`}</h2>
+        <h2>
+          {mode === 'forgot'
+            ? 'Reset Password'
+            : title || `${role.charAt(0).toUpperCase() + role.slice(1)} Portal`}
+        </h2>
         <p className="auth-subtitle">
-          {subtitle ||
-            (role === 'admin'
-              ? 'Sign in with your authorized Fixora Admin account.'
-              : `Sign in or register a real ${role} account. No demo accounts are preloaded.`)}
+          {mode === 'forgot'
+            ? role === 'admin'
+              ? 'Enter your Admin email, Admin Setup Key, and a new password.'
+              : 'Recover access to your account using a 6-digit verification code.'
+            : subtitle ||
+              (role === 'admin'
+                ? 'Sign in with your authorized Fixora Admin account.'
+                : `Sign in or register a real ${role} account. No demo accounts are preloaded.`)}
         </p>
 
-        {role !== 'admin' && (
+        {role !== 'admin' && mode !== 'forgot' && (
           <div className="tabs" style={{ marginBottom: 18 }}>
             <button
               type="button"
@@ -92,6 +157,7 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
               onClick={() => {
                 setMode('login');
                 setError('');
+                setSuccess('');
               }}
             >
               Login
@@ -102,10 +168,23 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
               onClick={() => {
                 setMode('register');
                 setError('');
+                setSuccess('');
               }}
             >
               Create Account
             </button>
+          </div>
+        )}
+
+        {mode === 'forgot' && resetNotice && (
+          <div className="alert success" style={{ marginBottom: 12 }}>
+            <div>{resetNotice}</div>
+            {generatedCode && (
+              <div style={{ marginTop: 6, fontSize: 13 }}>
+                Your reset code (demo mode — email service not configured):{' '}
+                <strong style={{ letterSpacing: 2, fontSize: 15 }}>{generatedCode}</strong>
+              </div>
+            )}
           </div>
         )}
 
@@ -115,6 +194,7 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
           </div>
         )}
 
+        {success && <div className="alert success">{success}</div>}
         {error && <div className="alert error">{error}</div>}
 
         <form onSubmit={handleSubmit}>
@@ -142,33 +222,85 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
               onChange={update}
               placeholder="name@example.com"
               required
+              disabled={mode === 'forgot' && forgotStep === 'reset' && role !== 'admin'}
             />
           </div>
 
-          <div className="form-group">
-            <label>Password</label>
-            <div style={{ display: 'flex', gap: 8 }}>
+          {mode === 'forgot' && forgotStep === 'reset' && role !== 'admin' && (
+            <div className="form-group">
+              <label>6-Digit Reset Code</label>
               <input
                 className="input"
-                type={showPass ? 'text' : 'password'}
-                name="password"
-                value={form.password}
+                name="resetCode"
+                value={form.resetCode}
                 onChange={update}
-                placeholder="Minimum 6 characters"
-                minLength={6}
+                placeholder="Enter 6-digit code"
+                maxLength={6}
                 required
               />
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
-                onClick={() => setShowPass((v) => !v)}
-              >
-                {showPass ? 'Hide' : 'Show'}
-              </button>
             </div>
-          </div>
+          )}
 
-          {mode === 'register' && (
+          {mode === 'forgot' && role === 'admin' && (
+            <div className="form-group">
+              <label>Admin Setup Key</label>
+              <input
+                className="input"
+                type="password"
+                name="adminSetupKey"
+                value={form.adminSetupKey}
+                onChange={update}
+                placeholder="Enter your private Admin Setup Key"
+                required
+              />
+            </div>
+          )}
+
+          {(mode !== 'forgot' || forgotStep === 'reset') && (
+            <div className="form-group">
+              <label>{mode === 'forgot' ? 'New Password' : 'Password'}</label>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <input
+                  className="input"
+                  type={showPass ? 'text' : 'password'}
+                  name="password"
+                  value={form.password}
+                  onChange={update}
+                  placeholder="Minimum 6 characters"
+                  minLength={6}
+                  required
+                />
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setShowPass((v) => !v)}
+                >
+                  {showPass ? 'Hide' : 'Show'}
+                </button>
+              </div>
+              {mode === 'login' && (
+                <div style={{ textAlign: 'right', marginTop: 6 }}>
+                  <button
+                    type="button"
+                    onClick={openForgot}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: 'var(--primary, #2563eb)',
+                      fontSize: 12.5,
+                      fontWeight: 500,
+                      cursor: 'pointer',
+                      padding: 0,
+                    }}
+                  >
+                    Forgot Password?
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {(mode === 'register' || (mode === 'forgot' && forgotStep === 'reset')) && (
             <div className="form-group">
               <label>Confirm Password</label>
               <input
@@ -291,10 +423,35 @@ export default function AuthForm({ role = 'customer', title, subtitle, onSuccess
           >
             {submitting
               ? 'Please wait...'
-              : mode === 'login'
-                ? 'Sign In'
-                : `Register as ${role.charAt(0).toUpperCase() + role.slice(1)}`}
+              : mode === 'forgot'
+                ? forgotStep === 'request'
+                  ? 'Send Reset Code'
+                  : role === 'admin'
+                    ? 'Reset Admin Password'
+                    : 'Reset Password'
+                : mode === 'login'
+                  ? 'Sign In'
+                  : `Register as ${role.charAt(0).toUpperCase() + role.slice(1)}`}
           </button>
+
+          {mode === 'forgot' && (
+            <div style={{ textAlign: 'center', marginTop: 12 }}>
+              <button
+                type="button"
+                onClick={backToLogin}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--text-light, #64748b)',
+                  fontSize: 13,
+                  cursor: 'pointer',
+                }}
+              >
+                ← Back to Login
+              </button>
+            </div>
+          )}
+
           <p
             style={{
               marginTop: 14,

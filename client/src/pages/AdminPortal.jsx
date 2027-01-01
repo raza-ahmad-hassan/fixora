@@ -32,7 +32,7 @@ export default function AdminPortal() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: "Hello Admin! I'm your **Fixora AI Assistant**, connected directly to your live MongoDB database. Ask me about pending provider verifications, bookings, complaints, top-rated providers, or what you should prioritize next.",
+      text: "Hello Admin! I'm your **Fixora AI Assistant**, connected directly to your live MongoDB database. Ask me **anything** in **English, Urdu (اردو), Roman Urdu, Arabic (العربية)**, or any other language!",
       suggestions: QUICK_PROMPTS,
     },
   ]);

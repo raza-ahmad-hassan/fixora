@@ -5,6 +5,7 @@ const Booking = require('../models/Booking');
 const Review = require('../models/Review');
 const Complaint = require('../models/Complaint');
 const Notification = require('../models/Notification');
+const { detectLanguage, callGemini, getDefaultSuggestions } = require('./multilingual');
 
 async function buildLiveContext() {
   const [
@@ -97,7 +98,74 @@ async function buildLiveContext() {
 
 function generateLocalAssistantReply(message, ctx) {
   const q = message.toLowerCase();
-  const suggestions = [];
+  const lang = detectLanguage(message);
+  const suggestions = getDefaultSuggestions(lang, 'admin');
+
+  if (lang === 'urdu') {
+    if (/(ویریف|پرووائیڈر|منظور|تصدیق)/.test(message)) {
+      return {
+        reply: `**ویریفیکیشن کی صورتحال:**\n• زیر التواء پرووائیڈرز: **${ctx.pendingProviders}**\n• منظور شدہ پرووائیڈرز: **${ctx.approvedProviders}**\n• کل پرووائیڈرز: **${ctx.totalProviders}**\n\n**Admin → Users & Providers** میں جا کر پینڈنگ پرووائیڈرز کی تصدیق اور منظوری دیں۔`,
+        suggestions,
+        source: 'live-db-assistant',
+      };
+    }
+    if (/(شکایت|کمپلینٹ|مسئلہ)/.test(message)) {
+      return {
+        reply: `اس وقت **${ctx.openComplaints} کھلی شکایات** ہیں۔ **Admin → Complaints** کھول کر انہیں حل کریں۔`,
+        suggestions,
+        source: 'live-db-assistant',
+      };
+    }
+    if (/(بکنگ|آرڈر|آمدنی|ریونیو|پیسے)/.test(message)) {
+      return {
+        reply: `**بکنگز اور آمدنی کا خلاصہ:**\n• کل بکنگز: **${ctx.totalBookings}**\n• زیر التواء: **${ctx.pendingBookings}**\n• قبول شدہ: **${ctx.acceptedBookings}**\n• مکمل: **${ctx.completedBookings}**\n• منسوخ: **${ctx.cancelledBookings}**\n• مکمل آمدنی: **Rs. ${ctx.completedRevenue.toLocaleString()}**`,
+        suggestions,
+        source: 'live-db-assistant',
+      };
+    }
+    return {
+      reply: `السلام علیکم ایڈمن! میں **Fixora AI اسسٹنٹ** ہوں اور آپ کے لائیو ڈیٹا بیس سے منسلک ہوں:\n\n• **کسٹمرز:** ${ctx.totalCustomers}\n• **پرووائیڈرز:** ${ctx.totalProviders} (${ctx.pendingProviders} زیر التواء ویریفیکیشن)\n• **بکنگز:** ${ctx.totalBookings} (${ctx.pendingBookings} زیر التواء، ${ctx.completedBookings} مکمل)\n• **کھلی شکایات:** ${ctx.openComplaints}\n• **مکمل شدہ آمدنی:** Rs. ${ctx.completedRevenue.toLocaleString()}\n\nآپ اردو، انگریزی، عربی یا کسی بھی زبان میں سوال پوچھ سکتے ہیں۔`,
+      suggestions,
+      source: 'live-db-assistant',
+    };
+  }
+
+  if (lang === 'arabic') {
+    return {
+      reply: `مرحباً أيها المشرف! أنا **مساعد Fixora الذكي** المتصل مباشرة بقاعدة البيانات:\n\n• **العملاء:** ${ctx.totalCustomers}\n• **مزودو الخدمة:** ${ctx.totalProviders} (${ctx.pendingProviders} بانتظار التوثيق)\n• **الحجوزات:** ${ctx.totalBookings} (${ctx.pendingBookings} معلّق، ${ctx.completedBookings} مكتمل)\n• **الشكاوى المفتوحة:** ${ctx.openComplaints}\n• **إجمالي الإيرادات المكتملة:** Rs. ${ctx.completedRevenue.toLocaleString()}\n\nيمكنك سؤالي عن التوثيق أو الحجوزات أو الشكاوى بأي لغة.`,
+      suggestions,
+      source: 'live-db-assistant',
+    };
+  }
+
+  if (lang === 'roman_urdu') {
+    if (/(verif|pending|provider|approve)/.test(q)) {
+      return {
+        reply: `**Provider Verification Status:**\n• Pending providers: **${ctx.pendingProviders}**\n• Approved providers: **${ctx.approvedProviders}**\n• Total providers: **${ctx.totalProviders}**\n\n**Admin → Users & Providers** mein ja kar pending providers ko approve ya reject karein.`,
+        suggestions,
+        source: 'live-db-assistant',
+      };
+    }
+    if (/(complaint|masla|shikayat|issue)/.test(q)) {
+      return {
+        reply: `Is waqt **${ctx.openComplaints} open complaints** hain. **Admin → Complaints** khol kar resolution note add karein.`,
+        suggestions,
+        source: 'live-db-assistant',
+      };
+    }
+    if (/(booking|order|kamai|earning|revenue|paise)/.test(q)) {
+      return {
+        reply: `**Bookings & Revenue Summary:**\n• Total Bookings: **${ctx.totalBookings}**\n• Pending: **${ctx.pendingBookings}**\n• Accepted: **${ctx.acceptedBookings}**\n• Completed: **${ctx.completedBookings}**\n• Cancelled: **${ctx.cancelledBookings}**\n• Completed Value: **Rs. ${ctx.completedRevenue.toLocaleString()}**`,
+        suggestions,
+        source: 'live-db-assistant',
+      };
+    }
+    return {
+      reply: `Salam Admin! Main **Fixora AI Assistant** hoon aur aap ke live database se connected hoon:\n\n• **Customers:** ${ctx.totalCustomers}\n• **Providers:** ${ctx.totalProviders} (${ctx.pendingProviders} pending verification)\n• **Bookings:** ${ctx.totalBookings} (${ctx.pendingBookings} pending, ${ctx.completedBookings} completed)\n• **Open Complaints:** ${ctx.openComplaints}\n• **Completed Revenue:** Rs. ${ctx.completedRevenue.toLocaleString()}\n\nAap Urdu, English, Arabic ya kisi bhi language mein sawal pooch sakte hain!`,
+      suggestions,
+      source: 'live-db-assistant',
+    };
+  }
 
   // Greeting / Help
   if (/^(hi|hello|hey|salam|assalam|help|what can you do)/i.test(q.trim())) {
@@ -250,46 +318,23 @@ function generateLocalAssistantReply(message, ctx) {
 
 async function askAdminAssistant(message) {
   const ctx = await buildLiveContext();
+  const lang = detectLanguage(message);
 
-  // Optional Gemini API integration when GEMINI_API_KEY is configured in server/.env
-  if (process.env.GEMINI_API_KEY) {
-    try {
-      const prompt = `You are the Fixora Admin AI Assistant helping manage a home services marketplace (Plumbing, Electrical Work, AC Repair, Painting, Cleaning, Carpentry, Appliance Installation).
-Use this LIVE database context to answer accurately, concisely, and helpfully in markdown:
-${JSON.stringify(ctx, null, 2)}
+  // Full multilingual Gemini AI integration (supports English, Urdu, Roman Urdu, Arabic & any language)
+  const aiResult = await callGemini({
+    systemPrompt:
+      'You are talking to the **Fixora Admin** managing the marketplace. Give accurate operational summaries, actionable recommendations, and answer any general or technical question in the user’s exact language.',
+    userMessage: message,
+    contextData: ctx,
+  });
 
-Admin Question: ${message}`;
-
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-          }),
-        }
-      );
-
-      if (response.ok) {
-        const data = await response.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (text) {
-          return {
-            reply: text,
-            suggestions: [
-              'What should I prioritize next?',
-              'Which providers need verification?',
-              'Show pending bookings',
-            ],
-            source: 'gemini-ai',
-            stats: ctx,
-          };
-        }
-      }
-    } catch (err) {
-      console.warn('[AI Assistant] External Gemini call failed, falling back to live DB assistant:', err.message);
-    }
+  if (aiResult?.text) {
+    return {
+      reply: aiResult.text,
+      suggestions: getDefaultSuggestions(lang, 'admin'),
+      source: `gemini-${aiResult.model}`,
+      stats: ctx,
+    };
   }
 
   const local = generateLocalAssistantReply(message, ctx);

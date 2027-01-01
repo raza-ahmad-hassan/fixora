@@ -20,7 +20,7 @@ export default function AiChatWidget() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: "Hi! I'm the **Fixora AI Helper**. Ask me about services, flexible pricing, booking steps, or your account.",
+      text: "Hi! I'm the **Fixora AI Assistant**. Ask me **anything** in **English, Urdu (اردو), Roman Urdu, Arabic (العربية)**, or any other language!",
       suggestions: defaultPrompts,
     },
   ]);
@@ -104,7 +104,7 @@ export default function AiChatWidget() {
               style={{ padding: '9px 12px', fontSize: 13 }}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask Fixora AI..."
+              placeholder="Ask in English, اردو, العربية, or any language..."
             />
             <button className="btn btn-sm" type="submit" disabled={loading}>
               Send
