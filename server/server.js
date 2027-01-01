@@ -36,6 +36,14 @@ app.use(
 );
 app.use(express.json({ limit: '5mb' }));
 
+// Ensure MongoDB connects in serverless environments (e.g. Vercel)
+app.use('/api', async (req, res, next) => {
+  if (!getDbStatus().connected) {
+    await connectDB();
+  }
+  next();
+});
+
 // Health check (always responds even before DB is configured)
 app.get('/api/health', (req, res) => {
   res.json({
